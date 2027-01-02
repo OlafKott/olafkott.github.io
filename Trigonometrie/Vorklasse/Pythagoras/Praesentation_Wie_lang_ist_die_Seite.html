@@ -650,7 +650,130 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 })();
 </script>
 
-<div class="links">
+<script>
+window.RWBSCHRITT = window.RWBSCHRITT || [];
+(function(){ var alt = -1;
+  setInterval(function(){ if (!window.RWB) return; var d = RWB.daten(); if (d.i === alt) return; var vor = alt; alt = d.i;
+    var off = 0, si = 0; for (; si < d.seiten.length; si++) { if (d.i < off + d.seiten[si].schritte) break; off += d.seiten[si].schritte; }
+    var sec = document.querySelectorAll('.seite')[si]; RWBSCHRITT.forEach(function(f){ f(sec, d.i - off, d.i === vor + 1); }); }, 60);
+})();
+</script><style>
+/* Version 2: Bühne im Stil der Referenzvideos, Farben und Rahmen der RWB-Präsentation */
+.karo{position:absolute;inset:0;border-radius:var(--r3);pointer-events:none;background:linear-gradient(90deg,rgba(31,95,175,.07) 1.5px,transparent 1.5px) 0 0/44px 44px,linear-gradient(rgba(31,95,175,.07) 1.5px,transparent 1.5px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%);mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%)}
+.seite.v2>.auge,.seite.v2>h2{position:relative;z-index:2}
+/* Alte Regeln mit gleichem Klassennamen abschalten; die neuen Regeln gelten nur auf umgebauten Seiten (.v2) */
+.v2 :is(.fk,.zk,.tb,.kach,.zei,.fz,.pi){all:revert;box-sizing:border-box;margin:0}
+.v2 .bu{position:absolute;inset:0;z-index:1} .v2 .bu>*{position:absolute} .v2 .bu svg{overflow:hidden}
+.v2 [data-z]:not(.da){visibility:hidden!important}
+.v2 .bu svg [data-z]{transform-box:fill-box;transform-origin:center}
+.ib{display:inline-block}
+.v2 .fk{display:flex;align-items:center;justify-content:center;gap:40px;background:#fff;border:3px solid var(--rwb);border-radius:20px;box-shadow:0 0 28px rgba(31,95,175,.24);font-family:var(--mathe);font-size:62px;line-height:1;white-space:nowrap}
+.v2 .hoch{color:var(--rwb);font-weight:700;font-size:.62em;vertical-align:.58em;line-height:0;display:inline-block} .v2 .hoch>span{display:inline-block;line-height:1}
+.v2 .pi{display:inline-block;white-space:nowrap;background:#fff;border-radius:12px;padding:6px 17px;font-size:25px;font-weight:700;line-height:1.25;box-shadow:0 3px 14px rgba(24,24,32,.22);color:var(--f,var(--tinte))}
+.v2 .pi.g{font-size:38px;padding:7px 26px 9px;border-radius:16px;color:#fff;background:var(--f,var(--rwb));box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 30px color-mix(in srgb,var(--f,var(--rwb)) 60%,transparent)}
+.v2 .mitt{display:flex;align-items:center;justify-content:center}
+.v2 .zk{display:flex;align-items:center;justify-content:center;background:var(--flaeche);border-radius:20px;font-family:var(--mathe);font-size:41px;white-space:nowrap}
+.v2 .zk>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.v2 .zk .hin{font-family:var(--text);font-size:21px;line-height:1.2;color:var(--grau1)} .v2 .erg{color:var(--gruen);font-weight:700}
+.fok{animation:fok 1.1s ease-in-out infinite;border-radius:12px}
+@keyframes fok{0%,100%{box-shadow:0 0 0 3px rgba(255,190,0,.55),0 0 12px rgba(255,190,0,.3)}50%{box-shadow:0 0 0 6px #FFC400,0 0 26px rgba(255,180,0,.75)}}
+.v2 .tb{border-collapse:separate;border-spacing:0;table-layout:fixed;font-family:var(--mathe);font-size:33px;text-align:center}
+.v2 .tb th,.v2 .tb td{border:1.5px solid var(--grau3);height:56px;padding:0;font-weight:400;background:#fff} .v2 .tb th{width:112px;background:var(--rwb-h)} .v2 .tb tr:first-child td{background:var(--flaeche)} .v2 .tb b{color:var(--gruen);display:inline-block}
+.v2 .tb td{transition:background .3s} .v2 .tb td.hier{background:#FFF1C2!important}
+.v2 .ne .r{stroke:rgba(24,24,32,.1);stroke-width:1.2} .v2 .ne .a{stroke:#3A3D45;stroke-width:2.6} .v2 .ne .p{fill:#3A3D45} .v2 .ne text{font-family:var(--mathe);font-size:17px;fill:#3A3D45} .v2 .ne .n{font-size:22px;font-style:italic}
+.v2 .ku{fill:none;stroke:var(--rwb);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(31,95,175,.5))}
+.v2 .ku.grau{stroke:var(--grau2);stroke-width:4;filter:none} .v2 .ku.st{stroke-dasharray:9 8;stroke-width:3.5}
+.v2 .li{fill:none;stroke:var(--f);stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--f) 60%,transparent))} .v2 .li.h{stroke-width:3;stroke-dasharray:7 7;filter:none}
+.v2 .pt{fill:#fff;stroke:var(--f);stroke-width:5.5;filter:drop-shadow(0 0 7px var(--f))}
+.v2 .ri{fill:none;stroke:var(--f);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:ri 1.8s ease-out infinite} @keyframes ri{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.v2 .sx{font-family:var(--mathe);font-size:25px;font-weight:700;fill:var(--f);paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round} .v2 .sx.w{font-family:var(--text)} .v2 .sx.gr{font-size:36px}
+.v2 .fu{fill:#fff;stroke:#FFC400;stroke-width:4;filter:drop-shadow(0 0 8px #FFB000)}
+.v2 .zo{transform-box:view-box;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.v2 .kach{display:grid;grid-template-columns:235px 225px 1fr;align-items:center;background:#fff;border:2.5px solid var(--grau3);border-radius:18px;padding:0 22px;font-size:26px;transition:border-color .3s,box-shadow .3s} .v2 .kach.jetzt{border-color:var(--rwb);box-shadow:0 0 22px rgba(31,95,175,.22)}
+.v2 .kach span{display:flex;align-items:center;gap:10px} .v2 .kach b{font-family:var(--mathe);font-size:42px;line-height:1;min-width:24px} .v2 .kach svg{width:29px;height:29px} .v2 .kach .q{justify-content:flex-end;color:var(--grau1);font-family:var(--mathe);font-size:27px}
+.v2 .fz{display:grid;grid-template-columns:172px 104px 122px 100px;align-items:center;font-family:var(--mathe);font-size:52px;line-height:1;white-space:nowrap;column-gap:14px} .v2 .fz>span:first-child{text-align:right} .v2 .fz .ib{padding:6px 5px}
+.v2 .zei{background:#fff;border:2.5px solid var(--grau3);border-radius:20px;display:flex;align-items:center}
+.v2 .zei .ws{display:flex;gap:16px;margin-left:34px} .v2 .ws .wert{font-size:33px;width:162px;justify-content:center;text-align:center;display:inline-block;padding:10px 0}
+.v2 .hero{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.v2 .tot{position:relative;color:var(--grau2)!important;transition:color .4s} .v2 .tot *{color:inherit!important} .v2 .tot::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:5px;border-radius:3px;background:var(--rot);transform:rotate(-14deg);animation:herein .3s ease both}
+@media (prefers-reduced-motion:reduce){.v2 .ri,.fok{animation:none}.v2 .zo,.v2 .hero{transition:none}}
+
+.v2 .lk{width:640px} .v2 .lk .eq{--eq-x:0}
+.v2 .bu svg.dx{overflow:visible} .v2 .dx text{font-family:var(--text);font-size:30px;font-weight:700;fill:var(--f,var(--tinte));paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.v2 .dx .kurs{font-family:var(--mathe);font-style:italic;font-size:1.14em} .v2 .dx text.w{fill:#B34700} .v2 .dx text.w .kurs{font-size:1.28em}
+.v2 .dx .um{fill:none;stroke:var(--tinte);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round} .v2 .dx .fl{fill:#F4F7FC}
+.v2 .dx .li{stroke-width:9} .v2 .dx .rw{fill:none;stroke:var(--tinte);stroke-width:3} .v2 .dx .keil{fill:#FFE6CC;stroke:none} .v2 .dx .bo{fill:none;stroke:var(--orange);stroke-width:3.5}
+.v2 .gs{display:flex;gap:34px;background:var(--flaeche);border-radius:14px;padding:8px 18px;font-size:22px;line-height:1.3;white-space:nowrap} .v2 .gs b.g{color:var(--grau1);margin-right:10px}
+.v2 .gl .kl{margin-left:.13em} .v2 .gl .platz1{justify-items:start;align-items:start}
+</style><script>
+/* Version 2: data-z="Schritt@ms" erscheint, data-w="Schritt@ms" geht weg, data-a Art des Auftritts, data-fokus="Schritt@von-bis" leuchtender Rahmen.
+   Beim Springen zu einem Schritt steht sofort der fertige Zustand. */
+window.V2 = (function(){
+  var ruhe = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), uhren = [], ani = [], lauf = 0, NS = 'http://www.w3.org/2000/svg';
+  function nach(ms, f){ uhren.push(setTimeout(f, ms)); }
+  function glatt(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+  function anim(ms, warte, fn, ende){ var id = lauf, t0 = null; (function f(now){ if (id !== lauf) return; if (now) { if (t0 === null) t0 = now + warte; var t = Math.min(1, (now - t0)/ms); if (t >= 0) fn(t); if (t >= 1) { if (ende) ende(); return; } } requestAnimationFrame(f); })(); }
+  function los(e, kf, o){ var a = e.animate(kf, o); ani.push(a); return a; }
+  function mass(e){ return document.getElementById('buehne').getBoundingClientRect().width / 1280; }
+  function auftritt(e){ var a = e.dataset.a || 'rein', ms = +e.dataset.ms || 0;
+    if (a === 'flug') { var q = document.querySelector(e.dataset.von), r = q && q.getBoundingClientRect(), z = e.getBoundingClientRect(), m = mass(e); if (!r || !r.width || !z.width) a = 'pop'; else {
+      var dx = (r.left + r.width/2 - z.left - z.width/2)/m, dy = (r.top + r.height/2 - z.top - z.height/2)/m, h = -Math.min(70, Math.hypot(dx, dy)*.28);
+      los(e, [{ transform:'translate(' + dx + 'px,' + dy + 'px) scale(.7)', opacity:.2 }, { transform:'translate(' + dx*.5 + 'px,' + (dy*.5 + h) + 'px) scale(1.5)', opacity:1, offset:.5 }, { transform:'translate(0,0) scale(1.15)', offset:.88 }, { transform:'none' }], { duration:ms || 850, easing:'ease-in-out' }); return; } }
+    if (a === 'hoch') { los(e, [{ transform:'translate(250px,90px) scale(4)', opacity:0 }, { transform:'translate(210px,30px) scale(4)', opacity:1, offset:.25 }, { transform:'translate(70px,-40px) scale(2.4)', offset:.65 }, { transform:'scale(1.3)', offset:.88 }, { transform:'none' }], { duration:1300, easing:'ease-in-out' }); return; }
+    if (a === 'pop') { los(e, [{ transform:'scale(.3)', opacity:0 }, { transform:'scale(1.14)', opacity:1, offset:.6 }, { transform:'none' }], { duration:ms || 480, easing:'ease-out' }); return; }
+    if (a === 'zug') { var L = e.getTotalLength(), strich = e.classList.contains('h'); if (strich) { los(e, [{ opacity:0 }, { opacity:1 }], { duration:400 }); return; }
+      los(e, [{ strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:L }, { strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:0 }], { duration:ms || 900, easing:'linear' });
+      if (e.dataset.funke) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 10); c.setAttribute('class', 'fu'); e.parentNode.appendChild(c); funken.push(c); anim(ms || 900, 0, function(t){ var p = e.getPointAtLength(L*t); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); }, function(){ c.remove(); }); } return; }
+    los(e, [{ transform:'translateY(14px)', opacity:0 }, { transform:'none', opacity:1 }], { duration:ms || 420, easing:'ease-out' }); }
+  var funken = [], seiten = {}, pz = function(s){ var p = s.split('@'); return [+p[0], +(p[1] || 0)]; };
+  RWBSCHRITT.push(function(S, k, vor){ lauf++; uhren.forEach(clearTimeout); uhren = []; ani.forEach(function(a){ a.cancel(); }); ani = []; funken.forEach(function(c){ c.remove(); }); funken = [];
+    var sp = (vor || k === 0) && !ruhe;
+    if (S.classList.contains('v2')) S.querySelectorAll('[data-z]').forEach(function(e){ var z = pz(e.dataset.z), w = e.dataset.w ? pz(e.dataset.w) : [99, 0];
+      var da = (z[0] < k || z[0] === k && !sp) && !(w[0] < k || w[0] === k && !sp); e.classList.toggle('da', da);
+      if (sp && z[0] === k) nach(z[1], function(){ e.classList.add('da'); auftritt(e); });
+      if (sp && w[0] === k) nach(w[1], function(){ e.classList.remove('da'); }); });
+    document.querySelectorAll('.fok').forEach(function(e){ e.classList.remove('fok'); });
+    if (sp) S.querySelectorAll('[data-fokus]').forEach(function(e){ e.dataset.fokus.split(',').forEach(function(q){ var p = q.split('@'), b = p[1].split('-'); if (+p[0] !== k) return; nach(+b[0], function(){ e.classList.add('fok'); }); nach(+b[1], function(){ e.classList.remove('fok'); }); }); });
+    S.querySelectorAll('[data-zoom]').forEach(function(e){ var f = e.dataset.zoom.split(';'), set = function(v){ e.style.transform = 'scale(' + v + ')'; }; set(1); var l = 1;
+      f.forEach(function(q){ var p = q.split(':'), z = pz(p[0]); if (z[0] < k) l = +p[1]; else if (z[0] === k) { if (sp) nach(z[1], function(){ set(p[1]); }); else l = +p[1]; } }); set(l); });
+    if (seiten[S.dataset.v]) seiten[S.dataset.v](k, sp, S); });
+  function graph(id){ var svg = document.getElementById(id), c = JSON.parse(svg.dataset.n);
+    var X = function(x){ return (x - c.x[0])*c.u; }, Y = function(y){ return (c.y[1] - y)*c.u; };
+    return { X:X, Y:Y, pfad:function(f){ var d = '', auf = false; for (var i = 0; i <= 300; i++) { var x = c.x[0] + (c.x[1] - c.x[0])*i/300, y = f(x); if (y > c.y[1] + 3 || y < c.y[0] - 3) { auf = false; continue; } d += (auf ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); auf = true; } return d; },
+      neu:function(n, at, el){ var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); (el || svg).appendChild(e); return e; } }; }
+  return { ruhe:ruhe, nach:nach, anim:anim, glatt:glatt, graph:graph, seiten:seiten };
+})();
+</script><script>
+/* Zusatz: data-fl="Schritt@ms:#quelle" fliegt von der Quelle an seinen Platz, data-da="Schritt@ms" erscheint später im Schritt (beides auch in Zeilen mit data-s),
+   data-puls="Schritt@ms,…" leuchtet kurz auf. Beim Springen steht sofort der fertige Zustand. */
+(function(){
+  var ani = [];
+  function los(e, kf, o){ o.fill = o.fill || 'backwards'; ani.push(e.animate(kf, o)); }
+  function teile(s){ return s.split(',').map(function(q){ var m = q.match(/^(\d+)@(\d+)(?::(.*))?$/); return [+m[1], +m[2], m[3]]; }); }
+  function mitte(e){ var r = e.getBoundingClientRect(); return r.width || r.height ? [r.left + r.width/2, r.top + r.height/2] : null; }
+  window.TRIG = { los:los, seiten:{} };
+  RWBSCHRITT.push(function(S, k, vor){
+    ani.forEach(function(a){ a.cancel(); }); ani = [];
+    if (TRIG.seiten[S.dataset.v]) TRIG.seiten[S.dataset.v](k, (vor || k === 0) && !V2.ruhe, S);
+    if (!(vor || k === 0) || V2.ruhe) return;
+    var m = document.getElementById('buehne').getBoundingClientRect().width / 1280;
+    S.querySelectorAll('[data-da]').forEach(function(e){ teile(e.dataset.da).forEach(function(p){ if (p[0] !== k) return;
+      los(e, [{ opacity:0, transform:'translateY(12px)' }, { opacity:1, transform:'none' }], { delay:p[1], duration:450, easing:'ease-out' }); }); });
+    S.querySelectorAll('[data-erg]').forEach(function(e){ teile(e.dataset.erg).forEach(function(p){ if (p[0] !== k) return;
+      e.querySelectorAll('.erg-rahmen,.er.erg > *').forEach(function(x){ los(x, [{ opacity:0, transform:'scale(.8)' }, { opacity:1, transform:'scale(1.06)', offset:.6 }, { opacity:1, transform:'none' }], { delay:p[1], duration:550, easing:'ease-out' }); }); }); });
+    S.querySelectorAll('[data-fl]').forEach(function(e){ teile(e.dataset.fl).forEach(function(p){ if (p[0] !== k) return;
+      var q = S.querySelector(p[2]), a = q && mitte(q), z = mitte(e); if (!a || !z) { los(e, [{ opacity:0 }, { opacity:1 }], { delay:p[1], duration:400 }); return; }
+      var dx = (a[0] - z[0])/m, dy = (a[1] - z[1])/m, h = -Math.min(70, Math.hypot(dx, dy)*.22);
+      los(e, [{ opacity:0, transform:'translate(' + dx + 'px,' + dy + 'px) scale(1)' }, { opacity:1, transform:'translate(' + dx + 'px,' + dy + 'px) scale(1.15)', offset:.12 },
+        { transform:'translate(' + dx*.5 + 'px,' + (dy*.5 + h) + 'px) scale(1.5)', offset:.55 }, { transform:'translate(0,0) scale(1.12)', offset:.9 }, { opacity:1, transform:'none' }], { delay:p[1], duration:1100, easing:'ease-in-out' });
+      var g = q.tagName === 'text' || q.tagName === 'tspan' ? null : q; if (g && g.animate) los(g, [{ filter:'none' }, { filter:'drop-shadow(0 0 7px #FFB000)' }, { filter:'none' }], { delay:Math.max(0, p[1] - 200), duration:900 }); }); });
+    S.querySelectorAll('[data-puls]').forEach(function(e){ teile(e.dataset.puls).forEach(function(p){ if (p[0] !== k) return;
+      if (e.classList.contains('li')) los(e, [{ strokeWidth:9 }, { strokeWidth:18, offset:.3 }, { strokeWidth:18, offset:.7 }, { strokeWidth:9 }], { delay:p[1], duration:1500, easing:'ease-in-out' });
+      else { if (e instanceof SVGElement) { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; } los(e, [{ transform:'none' }, { transform:'scale(1.28)', offset:.3 }, { transform:'scale(1.28)', offset:.7 }, { transform:'none' }], { delay:p[1], duration:1500, easing:'ease-in-out' }); } }); });
+  });
+})();
+</script>
+  <div class="links">
  <div class="auge">Trigonometrie</div>
  <h1>Wie lang ist die Seite?</h1>
  <p class="unter">Seiten in Dreiecken bestimmen</p>
@@ -667,7 +790,8 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 <p data-tts="Hallo! Schön, dass du da bist. Heute geht es um Dreiecke. Nimm Heft, Stift und Taschenrechner. Zuerst bist du dran!">Hallo! Schön, dass du da bist. Heute geht es um Dreiecke. Nimm Heft, Stift und Taschenrechner. Zuerst bist du dran!</p>
 </div>
 </section>
-<section class="seite" data-tab="Aufgabe">
+
+<section class="seite" data-tab="Aufgabe"><div class="karo"></div>
 <style>.seite .tipp.ftipp{margin-top:10px;font-size:17px;padding:8px 12px}</style>
 <script>
 (function(){
@@ -695,7 +819,7 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 </script>
 <style>.seite .tipp.ftipp{margin-top:6px!important}</style><div class="auge">Probier es selbst</div>
 <h2>Wie lang ist die fehlende Seite?</h2>
-<div class="inhalt">
+<div class="inhalt" style="position:relative">
 
 <div class="aufgabe" style="padding:0">
  <div style="display:grid;grid-template-columns:1fr 1.18fr;gap:22px">
@@ -709,33 +833,34 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 <p data-warte data-tts="Hier sind zwei Dreiecke. In jedem Dreieck fehlt eine Seite. Wie lang ist sie? Rechne in deinem Heft. Trag deine Ergebnisse ein. Drück dann auf Prüfen. Du schaffst das!">Hier sind zwei Dreiecke. In jedem Dreieck fehlt eine Seite. Wie lang ist sie? Rechne in deinem Heft. Trag deine Ergebnisse ein. Drück dann auf Prüfen. Du schaffst das!</p>
 </div>
 </section>
-<section class="seite" data-tab="Dreieck 1">
-<div class="auge">Wir lösen es zusammen</div>
-<h2>Zwei Seiten kennen wir, die längste fehlt</h2>
-<div class="inhalt">
 
-<div class="zwei" style="--rechts:400px;gap:30px;align-items:start">
- <div class="stapel">
- <div data-bis="3" style="display:grid;gap:14px;align-content:start;max-width:600px">
-  <div class="begr" data-blink="0@7484"><b>rechtwinkliges Dreieck</b>Ein Winkel ist 90° groß.<br>Das ist der rechte Winkel.</div>
-  <div class="begr" style="--bf:var(--gruen)" data-s="1" data-blink="1@1952"><b>Hypotenuse</b>Sie ist die längste Seite.<br>Sie liegt gegenüber vom rechten Winkel.</div>
-  <div class="begr" style="--bf:var(--orange)" data-s="2" data-blink="2@2377"><b>Katheten</b>Das sind die zwei anderen Seiten.<br>Sie bilden den rechten Winkel.</div>
- </div>
- <div data-s="3"><div class="eq" style="--fs-eq:36px;--eq-abstand:.5em"><div class="er" data-s="3"><span class="l"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">Satz des Pythagoras</span></div>
-<div class="er" data-s="5"><span class="l"><span class="ck">6</span>² + <span class="ck">8</span>²</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">einsetzen</span></div>
-<div class="er" data-s="6"><span class="l"><span class="ck">36</span> + <span class="ck">64</span></span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">ausrechnen</span></div>
-<div class="er" data-s="6"><span class="l">100</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="op" data-s="7">√</span></div>
-<div class="er erg" data-s="7"><span class="l"><i>c</i></span><span class="e">=</span><span class="r">10 cm</span></div>
-</div>
- <div class="stapel" style="margin-top:20px;max-width:640px">
-  <div class="tipp hinw" data-s="3" data-bis="4"><svg><use href="#i-birne"/></svg><span><i class="ck">a</i> und <i class="ck">b</i> sind die <span class="ck">Katheten</span>.<br><i class="ch">c</i> ist die <span class="ch">Hypotenuse</span>.</span></div>
-  <div class="tipp hinw" data-s="4" data-bis="5"><svg><use href="#i-birne"/></svg><span>Die zwei kleinen Quadrate sind zusammen<br>so groß wie das große Quadrat.</span></div>
-  <div class="antwort hinw" data-s="7"><svg><use href="#i-haken"/></svg><span>Die Hypotenuse ist 10 cm lang.</span></div>
- </div></div></div>
- <div class="stapel"><div data-bis="4"><svg class="sz" viewBox="0 0 400 390" width="400" height="390" role="img" aria-label="Rechtwinkliges Dreieck. Die Katheten sind 6 cm und 8 cm lang. Die Hypotenuse ist gesucht." ><polygon points="8.0,316.0 288.0,316.0 288.0,106.0" class="fuell" /><g data-blink="0@3228"><path d="M262.0,316.0 V290.0 H288.0" class="rw"/><circle cx="276.3" cy="304.3" r="2.9" class="rwp"/></g><line x1="8.0" y1="316.0" x2="288.0" y2="316.0" class="s k" data-blink="2@1526,3@6207,5@4505"/><line x1="288.0" y1="316.0" x2="288.0" y2="106.0" class="s k" data-blink="2@1101,3@5356,5@2377"/><line x1="8.0" y1="316.0" x2="288.0" y2="106.0" class="s h" data-blink="1@675,3@7909,5@7058"/><g data-bis="3"><text x="300.0" y="211.0" text-anchor="start" class="tk" >6 cm</text></g><g data-s="3"><text x="300.0" y="211.0" text-anchor="start" class="tk" ><tspan class="v">a</tspan> = 6 cm</text></g><g data-s="2"><text x="300.0" y="239.0" text-anchor="start" class="tk nam" >Kathete</text></g><g data-bis="3"><text x="148.0" y="350.0" text-anchor="middle" class="tk" >8 cm</text></g><g data-s="3"><text x="148.0" y="350.0" text-anchor="middle" class="tk" ><tspan class="v">b</tspan> = 8 cm</text></g><g data-s="2"><text x="148.0" y="378.0" text-anchor="middle" class="tk nam" >Kathete</text></g><g transform="translate(148.0 211.0) rotate(-36.87)"><g data-bis="3" transform="translate(0 -56) rotate(36.87)"><text x="0.0" y="14.0" text-anchor="middle" class="tq" >?</text></g><g data-s="3"><text x="0.0" y="-44.0" text-anchor="middle" class="th" ><tspan class="v">c</tspan> = ?</text></g><g data-s="1"><text x="0.0" y="-16.0" text-anchor="middle" class="th nam" >Hypotenuse</text></g></g></svg></div><div data-s="4"><svg class="sz" viewBox="0 0 380 410" width="380" height="410" role="img" aria-label="Rechtwinkliges Dreieck mit Quadraten über den drei Seiten: 36, 64 und 100 Quadratzentimeter." ><g data-blink="4@3654"><polygon points="260.8,256.8 260.8,147.6 370.0,147.6 370.0,256.8" class="q k"/><line x1="260.8" y1="238.6" x2="370.0" y2="238.6" class="g k" /><line x1="279.0" y1="256.8" x2="279.0" y2="147.6" class="g k" /><line x1="260.8" y1="220.4" x2="370.0" y2="220.4" class="g k" /><line x1="297.2" y1="256.8" x2="297.2" y2="147.6" class="g k" /><line x1="260.8" y1="202.2" x2="370.0" y2="202.2" class="g k" /><line x1="315.4" y1="256.8" x2="315.4" y2="147.6" class="g k" /><line x1="260.8" y1="184.0" x2="370.0" y2="184.0" class="g k" /><line x1="333.6" y1="256.8" x2="333.6" y2="147.6" class="g k" /><line x1="260.8" y1="165.8" x2="370.0" y2="165.8" class="g k" /><line x1="351.8" y1="256.8" x2="351.8" y2="147.6" class="g k" /></g><g data-blink="4@4079"><polygon points="115.2,256.8 260.8,256.8 260.8,402.4 115.2,402.4" class="q k"/><line x1="133.4" y1="256.8" x2="133.4" y2="402.4" class="g k" /><line x1="115.2" y1="275.0" x2="260.8" y2="275.0" class="g k" /><line x1="151.6" y1="256.8" x2="151.6" y2="402.4" class="g k" /><line x1="115.2" y1="293.2" x2="260.8" y2="293.2" class="g k" /><line x1="169.8" y1="256.8" x2="169.8" y2="402.4" class="g k" /><line x1="115.2" y1="311.4" x2="260.8" y2="311.4" class="g k" /><line x1="188.0" y1="256.8" x2="188.0" y2="402.4" class="g k" /><line x1="115.2" y1="329.6" x2="260.8" y2="329.6" class="g k" /><line x1="206.2" y1="256.8" x2="206.2" y2="402.4" class="g k" /><line x1="115.2" y1="347.8" x2="260.8" y2="347.8" class="g k" /><line x1="224.4" y1="256.8" x2="224.4" y2="402.4" class="g k" /><line x1="115.2" y1="366.0" x2="260.8" y2="366.0" class="g k" /><line x1="242.6" y1="256.8" x2="242.6" y2="402.4" class="g k" /><line x1="115.2" y1="384.2" x2="260.8" y2="384.2" class="g k" /></g><g data-blink="4@7058"><polygon points="115.2,256.8 260.8,147.6 151.6,2.0 6.0,111.2" class="q h"/><line x1="129.8" y1="245.9" x2="20.6" y2="100.3" class="g h" /><line x1="104.3" y1="242.2" x2="249.9" y2="133.0" class="g h" /><line x1="144.3" y1="235.0" x2="35.1" y2="89.4" class="g h" /><line x1="93.4" y1="227.7" x2="239.0" y2="118.5" class="g h" /><line x1="158.9" y1="224.0" x2="49.7" y2="78.4" class="g h" /><line x1="82.4" y1="213.1" x2="228.0" y2="103.9" class="g h" /><line x1="173.4" y1="213.1" x2="64.2" y2="67.5" class="g h" /><line x1="71.5" y1="198.6" x2="217.1" y2="89.4" class="g h" /><line x1="188.0" y1="202.2" x2="78.8" y2="56.6" class="g h" /><line x1="60.6" y1="184.0" x2="206.2" y2="74.8" class="g h" /><line x1="202.6" y1="191.3" x2="93.4" y2="45.7" class="g h" /><line x1="49.7" y1="169.4" x2="195.3" y2="60.2" class="g h" /><line x1="217.1" y1="180.4" x2="107.9" y2="34.8" class="g h" /><line x1="38.8" y1="154.9" x2="184.4" y2="45.7" class="g h" /><line x1="231.7" y1="169.4" x2="122.5" y2="23.8" class="g h" /><line x1="27.8" y1="140.3" x2="173.4" y2="31.1" class="g h" /><line x1="246.2" y1="158.5" x2="137.0" y2="12.9" class="g h" /><line x1="16.9" y1="125.8" x2="162.5" y2="16.6" class="g h" /></g><polygon points="115.2,256.8 260.8,256.8 260.8,147.6" class="fuell" /><g ><path d="M244.8,256.8 V240.8 H260.8" class="rw"/><circle cx="253.6" cy="249.6" r="1.8" class="rwp"/></g><line x1="115.2" y1="256.8" x2="260.8" y2="256.8" class="s k" data-blink="2@1526,3@6207,5@4505"/><line x1="260.8" y1="256.8" x2="260.8" y2="147.6" class="s k" data-blink="2@1101,3@5356,5@2377"/><line x1="115.2" y1="256.8" x2="260.8" y2="147.6" class="s h" data-blink="1@675,3@7909,5@7058"/><g data-bis="6"><text x="270.8" y="210.2" text-anchor="start" class="tk" ><tspan class="v">a</tspan> = 6 cm</text><text x="188.0" y="283.8" text-anchor="middle" class="tk" ><tspan class="v">b</tspan> = 8 cm</text></g><g data-bis="6"><text x="178.0" y="192.2" text-anchor="end" class="th" ><tspan class="v">c</tspan> = ?</text></g><g data-s="6" data-blink="6@1952"><rect x="273.4" y="185.2" width="84" height="34" rx="8" class="sch k"/><text x="315.4" y="210.2" text-anchor="middle" class="tk" >36 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-s="6" data-blink="6@4079"><rect x="146.0" y="312.6" width="84" height="34" rx="8" class="sch k"/><text x="188.0" y="337.6" text-anchor="middle" class="tk" >64 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-s="6" data-blink="6@5781"><rect x="85.4" y="112.4" width="96" height="34" rx="8" class="sch h"/><text x="133.4" y="137.4" text-anchor="middle" class="th" >100 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-s="7" data-blink="7@5781"><rect x="153.0" y="185.2" width="78" height="34" rx="8" class="sch h"/><text x="192.0" y="210.2" text-anchor="middle" class="th" >10 cm</text></g></svg></div></div>
-</div>
-</div>
-<div class="ton">
+<section class="seite v2" data-v="d1" data-tab="Dreieck 1">
+  <div class="karo"></div>
+  <div class="auge">Wir lösen es zusammen</div>
+  <h2>Zwei Seiten kennen wir, die längste fehlt</h2>
+  <div class="bu"><div data-z="0@0" data-a="rein" data-ms="10" data-w="3@0" style="left:32px;top:106px;display:grid;gap:12px"><div class="kt1" data-z="0@1952"><b>rechtwinkliges Dreieck</b>Ein Winkel ist 90° groß.<br>Das ist der rechte Winkel.</div>
+<div class="kt1" style="--bf:var(--gruen)" data-z="1@1952"><b>Hypotenuse</b>Sie ist die längste Seite.<br>Sie liegt gegenüber vom rechten Winkel.</div><div class="kt1" style="--bf:var(--orange)" data-z="2@2378"><b>Katheten</b>Das sind die zwei anderen Seiten.<br>Sie bilden den rechten Winkel.</div></div><div style="left:32px;top:108px" class="gl1"><div class="eq" style="--fs-eq:42px;--eq-abstand:.34em" data-erg="7@5782"><div class="er" data-s="3"><span class="l" data-da="3@2378"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e" data-da="3@2378">=</span><span class="r" data-da="3@2378"><i class="ch">c</i>²</span><span class="nb" data-da="3@2378">Satz des Pythagoras</span></div><div class="er" data-s="5"><span class="l" data-da="5@676"><span class="ck ib" id="r6" data-fl="5@3654:#la">6</span><span class="ib" data-da="5@4454">²</span> <span class="ib" data-da="5@4454">+</span> <span class="ck ib" id="r8" data-fl="5@5782:#lb">8</span><span class="ib" data-da="5@6582">²</span></span><span class="e" data-da="5@676">=</span><span class="r" data-da="5@676"><i class="ch">c</i>²</span><span class="nb" data-da="5@676">einsetzen</span></div><div class="er" data-s="6"><span class="l" data-da="6@1352"><span class="ck ib" id="r36" data-fl="6@1452:#r6">36</span> <span class="ib" data-da="6@2378">+</span> <span class="ck ib" id="r64" data-fl="6@3580:#r8">64</span></span><span class="e" data-da="6@1352">=</span><span class="r" data-da="6@1352"><i class="ch">c</i>²</span><span class="nb" data-da="6@1352">ausrechnen</span></div><div class="er" data-s="6"><span class="l" data-da="6@4505"><span id="r100" class="ib">100</span></span><span class="e" data-da="6@4505">=</span><span class="r" data-da="6@4505"><i class="ch">c</i>²</span><span class="op" id="w1" data-s="7" data-da="7@4505">√</span></div><div class="er erg" data-s="7"><span class="l"><i>c</i></span><span class="e">=</span><span class="r"><span id="rc">10 cm</span></span></div></div></div><div class="tipp hin1" data-z="3@4080" data-w="4@0" style="left:32px;top:206px"><svg style="position:static"><use href="#i-birne"/></svg><span><i class="ck">a</i> und <i class="ck">b</i> sind die <span class="ck">Katheten</span>.<br><i class="ch">c</i> ist die <span class="ch">Hypotenuse</span>.</span></div>
+<div class="tipp hin1" data-z="4@2803" data-w="5@0" style="left:32px;top:206px"><svg style="position:static"><use href="#i-birne"/></svg><span>Die zwei kleinen Quadrate sind zusammen<br>so groß wie das große Quadrat.</span></div>
+<div class="antwort hin1" data-z="7@6207" style="left:32px;top:462px"><svg style="position:static"><use href="#i-haken"/></svg><span>Die Hypotenuse ist 10 cm lang.</span></div><svg class="dx" id="d1" role="img" aria-label="Rechtwinkliges Dreieck. Die Katheten sind 6 cm und 8 cm lang. Die Hypotenuse ist gesucht." viewBox="0 0 600 424" width="600" height="424" style="left:612px;top:100px"><g data-z="0@0" data-a="rein" data-ms="10" data-w="4@1150"><g class="zo" style="transform-origin:316.3px 219.4px" data-zoom="0@0:1;4@0:.385"><path class="fl" d="M40.0 346.0L435.2 346.0L435.2 49.6Z" data-z="0@0" data-a="rein" data-ms="1500"/><g data-puls="0@3229,2@4931"><path class="rw" d="M413.2 346.0v-22h22"/><circle cx="424.2" cy="335.0" r="2.6" fill="var(--tinte)"/></g><path class="um" d="M40.0 346.0L435.2 346.0L435.2 49.6Z" data-z="0@0" data-a="zug" data-ms="1500" data-funke="1"/><path class="li" id="d1LA" style="--f:var(--orange)" d="M40.0 346.0L435.2 346.0" data-z="2@250" data-a="zug" data-ms="800" data-puls="3@6207"/><path class="li" id="d1LG" style="--f:var(--orange)" d="M435.2 346.0L435.2 49.6" data-z="2@1101" data-a="zug" data-ms="800" data-puls="3@5356"/><path class="li" id="d1LH" style="--f:var(--gruen)" d="M40.0 346.0L435.2 49.6" data-z="1@250" data-a="zug" data-ms="800" data-puls="3@7910"/><text id="d1G" class="" style="--f:var(--orange)" x="453.2" y="207.8" text-anchor="start" data-z="0@1500" data-a="pop" data-w="3@5356">6 cm</text><text id="d1G1" class="" style="--f:var(--orange)" x="453.2" y="207.8" text-anchor="start" data-z="3@5356" data-a="pop"><tspan class="kurs">a</tspan> = 6 cm</text><text id="d1A" class="" style="--f:var(--orange)" x="237.6" y="390.0" text-anchor="middle" data-z="0@1500" data-a="pop" data-w="3@6207">8 cm</text><text id="d1A1" class="" style="--f:var(--orange)" x="237.6" y="390.0" text-anchor="middle" data-z="3@6207" data-a="pop"><tspan class="kurs">b</tspan> = 8 cm</text><text id="d1H" class="" style="--f:var(--gruen)" x="228.0" y="185.0" text-anchor="end" data-z="0@1500" data-a="pop"></text><text class="nam" style="--f:var(--orange)" x="453" y="238" text-anchor="start" data-z="2@2378" data-a="pop">Kathete</text><text class="nam" style="--f:var(--orange)" x="237" y="420" text-anchor="middle" data-z="2@2378" data-a="pop">Kathete</text><g transform="translate(237.6 197.8) rotate(-36.87)"><g transform="translate(0 -62) rotate(36.87)"><text class="fz1" x="0" y="14" text-anchor="middle" data-z="0@1700" data-a="pop" data-w="3@7910">?</text></g>
+<text style="--f:var(--gruen)" x="0" y="-50" text-anchor="middle" data-z="3@7910" data-a="pop"><tspan class="kurs">c</tspan> = ?</text><text class="nam" style="--f:var(--gruen)" x="0" y="-18" text-anchor="middle" data-z="1@1952" data-a="pop">Hypotenuse</text></g></g></g></svg><svg class="sx1" id="qs" viewBox="0 0 600 424" width="600" height="424" style="left:612px;top:100px" data-z="4@1100" data-a="rein" data-ms="10" role="img" aria-label="Rechtwinkliges Dreieck mit Quadraten über den drei Seiten: 36, 64 und 100 Quadratzentimeter."><g class="qk" id="qa"><rect x="362" y="154.1" width="114" height="114"/><path class="g" d="M381 154.1v114M362 173.1h114"/><path class="g" d="M400 154.1v114M362 192.1h114"/><path class="g" d="M419 154.1v114M362 211.1h114"/><path class="g" d="M438 154.1v114M362 230.1h114"/><path class="g" d="M457 154.1v114M362 249.1h114"/></g><g class="qk" id="qb"><rect x="210" y="268.1" width="152" height="152"/><path class="g" d="M229 268.1v152M210 287.1h152"/><path class="g" d="M248 268.1v152M210 306.1h152"/><path class="g" d="M267 268.1v152M210 325.1h152"/><path class="g" d="M286 268.1v152M210 344.1h152"/><path class="g" d="M305 268.1v152M210 363.1h152"/><path class="g" d="M324 268.1v152M210 382.1h152"/><path class="g" d="M343 268.1v152M210 401.1h152"/></g><g class="qh" id="qc"><g transform="translate(210 268.1) rotate(-36.87)"><rect x="0" y="-190" width="190" height="190"/><path class="g" d="M19 -190.0v190M0 -171.0h190"/><path class="g" d="M38 -190.0v190M0 -152.0h190"/><path class="g" d="M57 -190.0v190M0 -133.0h190"/><path class="g" d="M76 -190.0v190M0 -114.0h190"/><path class="g" d="M95 -190.0v190M0 -95.0h190"/><path class="g" d="M114 -190.0v190M0 -76.0h190"/><path class="g" d="M133 -190.0v190M0 -57.0h190"/><path class="g" d="M152 -190.0v190M0 -38.0h190"/><path class="g" d="M171 -190.0v190M0 -19.0h190"/></g></g><path d="M210 268.1H362V154.1Z" fill="#F4F7FC"/><path d="M346 268.1v-16h16" fill="none" stroke="var(--tinte)" stroke-width="2.5"/>
+<path d="M210 268.1H362V154.1" fill="none" stroke="var(--orange)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M210 268.1L362 154.1" stroke="var(--gruen)" stroke-width="6" stroke-linecap="round"/><g id="zellen"></g>
+<text id="la" x="419" y="220.10000000000002" text-anchor="middle" style="fill:var(--orange)" data-z="4@1400" data-a="pop" data-w="6@2452"><tspan class="kurs">a</tspan> = 6 cm</text><text id="lb" x="286" y="300.1" text-anchor="middle" style="fill:var(--orange)" data-z="4@1400" data-a="pop" data-w="6@4580"><tspan class="kurs">b</tspan> = 8 cm</text><text id="lc" x="272" y="193.10000000000002" text-anchor="end" style="fill:var(--gruen)" data-z="4@1400" data-a="pop" data-w="6@6282"><tspan class="kurs">c</tspan> = ?</text>
+<g data-z="6@2452" data-a="flug" data-von="#r36" data-ms="1100"><rect x="373.0" y="189.10000000000002" width="92" height="40" rx="9" fill="#fff" stroke="var(--orange)" stroke-width="2.5"/><text x="419" y="218.10000000000002" text-anchor="middle" style="fill:var(--orange)">36 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-z="6@4580" data-a="flug" data-von="#r64" data-ms="1100"><rect x="240.0" y="326.1" width="92" height="40" rx="9" fill="#fff" stroke="var(--orange)" stroke-width="2.5"/><text x="286" y="355.1" text-anchor="middle" style="fill:var(--orange)">64 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-z="6@6282" data-a="flug" data-von="#r100" data-ms="1100"><rect x="177.0" y="113.10000000000002" width="104" height="40" rx="9" fill="#fff" stroke="var(--gruen)" stroke-width="2.5"/><text x="229" y="142.10000000000002" text-anchor="middle" style="fill:var(--gruen)">100 cm<tspan dy="-9" font-size="17">2</tspan></text></g><g data-z="7@6682" data-a="flug" data-von="#rc" data-ms="1100"><rect x="246.0" y="191.10000000000002" width="88" height="40" rx="9" fill="#fff" stroke="var(--gruen)" stroke-width="2.5"/><text x="290" y="220.10000000000002" text-anchor="middle" style="fill:var(--gruen)">10 cm</text></g></svg></div>
+<style>.v2 .gl1 .nb{grid-column:4/span 2;padding-left:1.6em}.v2 .kt1{border-radius:18px;padding:10px 22px;font-size:24px;line-height:1.32;background:#fff;border:3px solid var(--bf,var(--tinte));width:540px;box-sizing:border-box;box-shadow:0 0 18px color-mix(in srgb,var(--bf,#888) 22%,transparent)}.kt1 b{display:block;font-size:29px;color:var(--bf,var(--tinte))}
+.v2 .sx1 text{font-family:var(--text);font-size:25px;font-weight:700}.v2 .bu svg.sx1{overflow:visible}.v2 .hin1{padding:13px 18px;font-size:25px;line-height:1.35}.v2 .dx text.nam{font-size:26px}.v2 .dx text.fz1{font-size:46px;fill:var(--rwb)}
+.v2 .p1 .keil{fill:var(--lila-h)}.v2 .p1 .bo{stroke:var(--lila)}.v2 .p1 text.w{fill:var(--lila);font-size:38px;stroke:none}</style><script>
+TRIG.seiten.d1 = function(k, sp, S){   // Quadrate wachsen aus den Seiten, dann wandern alle 36 + 64 Kästchen in das große Quadrat
+  var Z = S.querySelector('#zellen'); Z.textContent = ''; if (k !== 4 || !sp) return;
+  var u = 19, ax = 210, ay = 268.1, rx = 362, ty = 154.1, T = {qa:[1527, rx, ty + 3*u], qb:[1900, ax + 4*u, ay], qc:[2500, ax + 4*u, ay - 3*u]};
+  for (var n in T) { var g = S.querySelector('#' + n); g.style.transformBox = 'view-box'; g.style.transformOrigin = T[n][1] + 'px ' + T[n][2] + 'px';
+    TRIG.los(g, [{ transform:'scale(0)' }, { transform:'scale(1.06)', offset:.8 }, { transform:'none' }], { delay:T[n][0], duration:800, easing:'ease-out' }); }
+  V2.nach(4931, function(){ for (var i = 0; i < 100; i++) { var q = i < 36 ? [rx + u*(i%6), ty + u*Math.floor(i/6)] : [ax + u*((i-36)%8), ay + u*Math.floor((i-36)/8)], a = i%10, b = Math.floor(i/10);
+      var X = ax + .8*u*a - .6*u*b, Y = ay - .6*u*a - .8*u*b, r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');   // linke untere Ecke der Zelle
+      r.setAttribute('x', 0); r.setAttribute('y', -u); r.setAttribute('width', u); r.setAttribute('height', u); r.setAttribute('class', 'zelle'); Z.appendChild(r);
+      var s = 'translate(' + q[0] + 'px,' + (q[1] + u) + 'px) rotate(0deg)', z = 'translate(' + X + 'px,' + Y + 'px) rotate(-36.87deg)';
+      TRIG.los(r, [{ transform:s, opacity:0 }, { transform:s, opacity:1, offset:.1 }, { transform:z, opacity:1, offset:.7 }, { transform:z, opacity:1, offset:.9 }, { transform:z, opacity:0 }], { delay:i*12, duration:2600, easing:'ease-in-out', fill:'both' }); } });
+};</script><style>.qk rect{fill:var(--orange-h);stroke:var(--orange);stroke-width:3}.qh rect{fill:var(--gruen-h);stroke:var(--gruen);stroke-width:3}.qk .g{stroke:var(--orange);opacity:.35}.qh .g{stroke:var(--gruen);opacity:.35}.zelle{fill:#F4A25C;stroke:#fff;stroke-width:1.5;transform-box:view-box;transform-origin:0 0}.sx1 .kurs{font-family:var(--mathe);font-style:italic;font-size:1.14em}</style>
+  <div class="ton">
 <p data-tts="Das ist Dreieck eins. Es hat einen rechten Winkel. Er ist neunzig Grad groß. Deshalb heißt es rechtwinkliges Dreieck.">Das ist Dreieck 1. Es hat einen rechten Winkel. Er ist 90° groß. Deshalb heißt es rechtwinkliges Dreieck.</p>
 <p data-tts="Die längste Seite heißt Hypotenuse. Sie liegt immer gegenüber vom rechten Winkel. Sie ist hier gesucht.">Die längste Seite heißt Hypotenuse. Sie liegt immer gegenüber vom rechten Winkel. Sie ist hier gesucht.</p>
 <p data-tts="Die zwei anderen Seiten heißen Katheten. Sie bilden zusammen den rechten Winkel.">Die zwei anderen Seiten heißen Katheten. Sie bilden zusammen den rechten Winkel.</p>
@@ -746,31 +871,17 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 <p data-tts="Welche Zahl mal sich selbst ist hundert? Wir ziehen die Wurzel. Das ist zehn. Die Hypotenuse ist also zehn Zentimeter lang.">Welche Zahl mal sich selbst ist 100? Wir ziehen die Wurzel. Das ist 10. Die Hypotenuse ist also 10 cm lang.</p>
 </div>
 </section>
-<section class="seite" data-tab="Dreieck 2">
-<div class="auge">Wir lösen es zusammen</div>
-<h2>Die Hypotenuse kennen wir schon</h2>
-<div class="inhalt">
 
-<div class="zwei" style="--rechts:530px;gap:24px;align-items:start">
- <div><div class="eq" style="--fs-eq:36px;--eq-abstand:.5em"><div class="er" data-s="0"><span class="l"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">Satz des Pythagoras</span></div>
-<div class="er" data-s="2"><span class="l"><span class="ck">5</span>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><span class="ch">13</span>²</span><span class="nb">einsetzen</span></div>
-<div class="er" data-s="3"><span class="l"><span class="ck">25</span> + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><span class="ch">169</span></span><span class="op" data-s="4">− 25</span></div>
-<div class="er" data-s="5"><span class="l"><i class="ck">b</i>²</span><span class="e">=</span><span class="r">144</span><span class="op" data-s="6">√</span></div>
-<div class="er erg" data-s="6"><span class="l"><i>b</i></span><span class="e">=</span><span class="r">12 cm</span></div>
-</div>
- <div class="stapel" style="margin-top:20px">
-  <div class="achtung hinw" data-s="1" data-bis="4"><svg><use href="#i-achtung"/></svg><span><i class="ch">c</i> ist immer die <span class="ch">Hypotenuse</span>.<br>Hier ist <i class="ch">c</i> = <span class="ch">13 cm</span>.</span></div>
-  <div class="tipp hinw" data-s="4" data-bis="6"><svg><use href="#i-birne"/></svg><span><i class="ck">b</i>² soll allein stehen.</span></div>
-  <div class="antwort hinw" data-s="6"><svg><use href="#i-haken"/></svg><span>Die Kathete ist 12 cm lang.</span></div>
- </div></div>
- <div><svg class="sz" viewBox="0 0 530 256" width="530" height="256" role="img" aria-label="Rechtwinkliges Dreieck. Die Seiten sind 5 cm und 13 cm lang. Die gesuchte Seite ist 12 cm lang." ><polygon points="516.0,200.0 120.0,200.0 120.0,35.0" class="fuell" /><g data-blink="0@3654"><path d="M142.0,200.0 V178.0 H120.0" class="rw"/><circle cx="129.9" cy="190.1" r="2.4" class="rwp"/></g><g data-s="1" data-bis="2"><line x1="150" y1="168" x2="189.3" y2="73.6" class="pf"/><path d="M-13,-8 L0,0 L-13,8" class="pf" transform="translate(189.3 73.6) rotate(-67.4)"/></g><line x1="120.0" y1="200.0" x2="516.0" y2="200.0" class="s k" data-blink="2@7484"/><line x1="120.0" y1="200.0" x2="120.0" y2="35.0" class="s k" data-blink="2@1952"/><line x1="516.0" y1="200.0" x2="120.0" y2="35.0" class="s h" data-blink="1@4505,2@4079"/><g data-bis="1"><text x="108.0" y="125.5" text-anchor="end" class="tk" >5 cm</text></g><g data-s="1"><text x="108.0" y="125.5" text-anchor="end" class="tk" ><tspan class="v">a</tspan> = 5 cm</text></g><g data-bis="1"><text x="330.0" y="101.5" text-anchor="start" class="th" >13 cm</text></g><g data-s="1"><text x="330.0" y="101.5" text-anchor="start" class="th" ><tspan class="v">c</tspan> = 13 cm</text></g><g data-bis="1"><text x="318.0" y="236.0" text-anchor="middle" class="tq" >?</text></g><g data-s="1" data-bis="6"><text x="318.0" y="236.0" text-anchor="middle" class="tk" ><tspan class="v">b</tspan> = ?</text></g><g data-s="6" data-blink="6@3228"><rect x="254.0" y="213.0" width="128" height="34" rx="8" class="sch k"/><text x="318.0" y="238.0" text-anchor="middle" class="tk" ><tspan class="v">b</tspan> = 12 cm</text></g></svg>
- <div class="reihe" data-s="7" style="gap:14px;flex-wrap:nowrap;margin-top:16px">
-  <div class="begr" style="--bf:var(--gruen);flex:1" data-blink="7@675"><b>Dreieck 1</b>Hypotenuse gesucht</div>
-  <div class="begr" style="--bf:var(--orange);flex:1" data-blink="7@3654"><b>Dreieck 2</b>Kathete gesucht</div>
- </div></div>
-</div>
-</div>
-<div class="ton">
+<section class="seite v2" data-v="d2" data-tab="Dreieck 2">
+  <div class="karo"></div>
+  <div class="auge">Wir lösen es zusammen</div>
+  <h2>Die Hypotenuse kennen wir schon</h2>
+  <div class="bu"><div style="left:32px;top:108px" class="gl1"><div class="eq" style="--fs-eq:42px;--eq-abstand:.34em" data-erg="6@3229"><div class="er" data-s="0"><span class="l" data-da="0@4505"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e" data-da="0@4505">=</span><span class="r" data-da="0@4505"><i class="ch">c</i>²</span><span class="nb" data-da="0@4505">Satz des Pythagoras</span></div><div class="er" data-s="2"><span class="l" data-da="2@676"><span class="ck ib" id="s5" data-fl="2@3229:#d2G1">5</span><span class="ib" data-da="2@4029">²</span> <span class="ib" data-da="2@4029">+ <i class="ck">b</i>²</span></span><span class="e" data-da="2@676">=</span><span class="r" data-da="2@676"><span class="ch ib" id="s13" data-fl="2@5356:#d2H1">13</span><span class="ib" data-da="2@6156">²</span></span><span class="nb" data-da="2@676">einsetzen</span></div><div class="er" data-s="3"><span class="l"><span class="ck ib" id="s25" data-fl="3@1452:#s5">25</span> + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><span class="ch ib" data-fl="3@3580:#s13">169</span></span><span class="op" id="w2" data-s="4" data-da="4@7059">− 25</span></div><div class="er" data-s="5"><span class="l"><i class="ck">b</i>²</span><span class="e">=</span><span class="r"><span class="ib" data-da="5@3654">144</span></span><span class="op" id="w3" data-s="6" data-da="6@1952">√</span></div><div class="er erg" data-s="6"><span class="l"><i>b</i></span><span class="e">=</span><span class="r"><span id="rb">12 cm</span></span></div></div></div><svg class="dx" id="d2" role="img" aria-label="Rechtwinkliges Dreieck. Die Seiten sind 5 cm und 13 cm lang. Die gesuchte Seite ist 12 cm lang." viewBox="0 0 600 300" width="600" height="300" style="left:612px;top:108px"><path class="fl" d="M560.0 244.0L120.0 244.0L120.0 60.7Z" data-z="0@0" data-a="rein" data-ms="1500"/><path class="rw" d="M142.0 244.0v-22h-22"/><circle cx="131.0" cy="233.0" r="2.6" fill="var(--tinte)"/><path class="um" d="M560.0 244.0L120.0 244.0L120.0 60.7Z" data-z="0@0" data-a="zug" data-ms="1500" data-funke="1"/><path class="li" id="d2LA" style="--f:var(--orange)" d="M560.0 244.0L120.0 244.0" data-z="0@2200" data-a="zug" data-ms="800" data-puls="2@7484"/><path class="li" id="d2LG" style="--f:var(--orange)" d="M120.0 244.0L120.0 60.7" data-z="0@1500" data-a="zug" data-ms="800" data-puls="2@3229"/><path class="li" id="d2LH" style="--f:var(--gruen)" d="M560.0 244.0L120.0 60.7" data-z="0@2900" data-a="zug" data-ms="800" data-puls="1@2803,2@5356"/><text id="d2G" class="" style="--f:var(--orange)" x="102.0" y="162.3" text-anchor="end" data-z="0@1500" data-a="pop" data-w="1@7484">5 cm</text><text id="d2G1" class="" style="--f:var(--orange)" x="102.0" y="162.3" text-anchor="end" data-z="1@7484" data-a="pop"><tspan class="kurs">a</tspan> = 5 cm</text><text id="d2A" class="" style="--f:var(--orange)" x="340.0" y="288.0" text-anchor="middle" data-z="0@1500" data-a="pop" data-w="1@7484"><tspan style="font-size:46px;fill:var(--rwb)">?</tspan></text><text id="d2A1" class="" style="--f:var(--orange)" x="340.0" y="288.0" text-anchor="middle" data-z="1@7484" data-a="pop" data-w="6@4129"><tspan class="kurs">b</tspan> = ?</text><text id="d2A2" class="" style="--f:var(--orange)" x="340.0" y="288.0" text-anchor="middle" data-z="6@4129" data-a="flug" data-von="#rb" data-ms="1200"><tspan class="kurs">b</tspan> = 12 cm</text><text id="d2H" class="" style="--f:var(--gruen)" x="346.2" y="137.6" text-anchor="start" data-z="0@1500" data-a="pop" data-w="1@7484">13 cm</text><text id="d2H1" class="" style="--f:var(--gruen)" x="346.2" y="137.6" text-anchor="start" data-z="1@7484" data-a="pop"><tspan class="kurs">c</tspan> = 13 cm</text><path d="M156 206L226 104" class="li" style="--f:var(--rot);stroke-width:5" data-z="1@5782" data-a="zug" data-ms="900" data-w="2@0"/><path d="M232 95l-3 21-17-12z" fill="var(--rot)" data-z="1@6682" data-a="pop" data-w="2@0"/></svg><div class="achtung hin1" data-z="1@2803" data-w="4@0" style="left:32px;top:412px"><svg style="position:static"><use href="#i-achtung"/></svg><span><i class="ch">c</i> ist immer die <span class="ch">Hypotenuse</span>.<br>Hier ist <i class="ch">c</i> = <span class="ch">13 cm</span>.</span></div>
+<div class="tipp hin1" data-z="4@250" data-w="6@0" style="left:32px;top:432px"><svg style="position:static"><use href="#i-birne"/></svg><span><i class="ck">b</i>² soll allein stehen.</span></div>
+<div class="antwort hin1" data-z="6@3654" style="left:32px;top:462px"><svg style="position:static"><use href="#i-haken"/></svg><span>Die Kathete ist 12 cm lang.</span></div>
+<div class="kt1" style="--bf:var(--gruen);left:652px;top:420px;width:266px" data-z="7@250" data-a="pop"><b>Dreieck 1</b>Hypotenuse gesucht</div><div class="kt1" style="--bf:var(--orange);left:940px;top:420px;width:266px" data-z="7@3229" data-a="pop"><b>Dreieck 2</b>Kathete gesucht</div></div>
+
+  <div class="ton">
 <p data-tts="Weiter mit Dreieck zwei. Es ist auch ein rechtwinkliges Dreieck. Also hilft wieder der Satz des Pythagoras.">Weiter mit Dreieck 2. Es ist auch ein rechtwinkliges Dreieck. Also hilft wieder der Satz des Pythagoras.</p>
 <p data-tts="Aber Vorsicht! Welche Seite ist c? Die Hypotenuse ist immer c. Sie liegt gegenüber vom rechten Winkel. Hier ist c also dreizehn Zentimeter lang.">Aber Vorsicht! Welche Seite ist <i>c</i>? Die Hypotenuse ist immer <i>c</i>. Sie liegt gegenüber vom rechten Winkel. Hier ist <i>c</i> also 13 cm lang.</p>
 <p data-tts="Wir setzen ein. Für a nehmen wir fünf. Für c nehmen wir dreizehn. Dieses Mal suchen wir b, also eine Kathete.">Wir setzen ein. Für <i>a</i> nehmen wir 5. Für <i>c</i> nehmen wir 13. Dieses Mal suchen wir <i>b</i>, also eine Kathete.</p>
@@ -781,31 +892,21 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 <p data-tts="In Dreieck eins war die Hypotenuse gesucht. In Dreieck zwei war es eine Kathete. Beides geht mit dem Satz des Pythagoras. Klappt das immer?">In Dreieck 1 war die Hypotenuse gesucht. In Dreieck 2 war es eine Kathete. Beides geht mit dem Satz des Pythagoras. Klappt das immer?</p>
 </div>
 </section>
-<section class="seite" data-tab="Dreieck 3">
-<div class="auge">Ein neues Problem</div>
-<h2>Und wie geht es hier?</h2>
-<div class="inhalt">
 
-<div class="zwei" style="--rechts:500px;gap:30px;align-items:start">
- <div class="stapel" style="margin-top:6px">
-  <div data-bis="2" style="display:grid;gap:16px;align-content:start">
-   <div class="karte weiss" style="font-size:25px;line-height:1.5"><b>Das wissen wir:</b><br>Die <span class="ch">Hypotenuse</span> ist <span class="ch">10 cm</span> lang.<br>Ein Winkel ist <b style="color:var(--lila)">40°</b> groß.</div>
+<section class="seite v2" data-v="d3" data-tab="Dreieck 3">
+  <div class="karo"></div>
+  <div class="auge">Ein neues Problem</div>
+  <h2>Und wie geht es hier?</h2>
+  <div class="bu"><div data-bis="2" style="left:32px;top:112px;width:580px;display:grid;gap:16px;align-content:start">
+   <div class="karte weiss" style="font-size:28px;line-height:1.5"><b>Das wissen wir:</b><br>Die <span class="ch">Hypotenuse</span> ist <span class="ch">10 cm</span> lang.<br>Ein Winkel ist <b style="color:var(--lila)">40°</b> groß.</div>
    <div data-s="1" id="frage3" style="display:grid;gap:14px">
-    <div style="font-size:27px;font-weight:700;line-height:1.3">Hilft hier der Satz des Pythagoras?</div>
+    <div style="font-size:30px;font-weight:700;line-height:1.3">Hilft hier der Satz des Pythagoras?</div>
     <div class="reihe" style="gap:16px"><button class="knopf hell" type="button" data-wahl="ja">Ja, das geht.</button><button class="knopf hell" type="button" data-wahl="nein">Nein, das geht nicht.</button></div>
-    <div class="tipp hinw" id="tipp3" style="visibility:hidden"><svg><use href="#i-birne"/></svg><span>Setz die Werte einmal ein.<br>Wie viele Seiten kennst du?</span></div>
+    <div class="tipp hin1" id="tipp3" style="visibility:hidden"><svg><use href="#i-birne"/></svg><span>Setz die Werte einmal ein.<br>Wie viele Seiten kennst du?</span></div>
    </div>
   </div>
-  <div data-s="2" style="display:grid;gap:22px;align-content:start">
-   <div class="eq" style="--fs-eq:36px;--eq-abstand:.5em"><div class="er" data-s="2"><span class="l"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">Satz des Pythagoras</span></div>
-<div class="er" data-s="2"><span class="l"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><span class="ch">10</span>²</span><span class="nb">einsetzen</span></div>
-</div>
-   <div class="achtung hinw" data-blink="2@8760"><svg><use href="#i-achtung"/></svg><span><i class="ck">a</i> und <i class="ck">b</i> sind beide unbekannt.</span></div>
-   <div class="achtung hinw" data-s="3" data-blink="3@5356"><svg><use href="#i-achtung"/></svg><span>Der Satz des Pythagoras braucht zwei Seiten.<br>Wir kennen nur eine Seite.</span></div>
-  </div>
- </div>
- <svg class="sz" viewBox="0 0 500 390" width="500" height="390" role="img" aria-label="Rechtwinkliges Dreieck. Die längste Seite ist 10 cm lang. Ein Winkel ist 40 Grad groß. Die Seite gegenüber von diesem Winkel ist gesucht." ><polygon points="26.0,340.0 378.4,340.0 378.4,44.3" class="fuell" /><path d="M26,340 L144,340 A118,118 0 0 0 116.4,264.2 Z" class="wi" data-blink="0@7909"/><g data-blink="0@3654"><path d="M354.4,340.0 V316.0 H378.4" class="rw"/><circle cx="367.6" cy="329.2" r="2.6" class="rwp"/></g><line x1="26.0" y1="340.0" x2="378.4" y2="340.0" class="s k" data-blink="2@7484"/><line x1="378.4" y1="340.0" x2="378.4" y2="44.3" class="s k" data-blink="2@5356"/><line x1="26.0" y1="340.0" x2="378.4" y2="44.3" class="s h" data-blink="0@4930,2@3228"/><text x="97.4" y="325.0" text-anchor="middle" class="twi" >40°</text><text x="188.2" y="178.2" text-anchor="end" class="th" >10 cm</text><g data-bis="2"><text x="392.4" y="204.2" text-anchor="start" class="tq" data-blink="1@2803">?</text></g><g data-s="2"><text x="392.4" y="202.2" text-anchor="start" class="tk" ><tspan class="v">a</tspan> = ?</text><text x="202.2" y="376.0" text-anchor="middle" class="tk" ><tspan class="v">b</tspan> = ?</text></g></svg>
-</div>
+  <div data-s="2" style="left:32px;top:108px"><div class="eq" style="--fs-eq:44px;--eq-abstand:.5em"><div class="er"><span class="l"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e">=</span><span class="r"><i class="ch">c</i>²</span><span class="nb">Satz des Pythagoras</span></div><div class="er"><span class="l" data-da="2@676"><i class="ck">a</i>² + <i class="ck">b</i>²</span><span class="e" data-da="2@676">=</span><span class="r" data-da="2@676"><span class="ch ib" data-fl="2@4505:#d3H">10</span>²</span><span class="nb" data-da="2@676">einsetzen</span></div></div></div><div class="achtung hin1" data-z="2@7059" style="left:32px;top:280px"><svg style="position:static"><use href="#i-achtung"/></svg><span><i class="ck">a</i> und <i class="ck">b</i> sind beide unbekannt.</span></div>
+<div class="achtung hin1" data-z="3@250" style="left:32px;top:364px"><svg style="position:static"><use href="#i-achtung"/></svg><span>Der Satz des Pythagoras braucht zwei Seiten.<br>Wir kennen nur eine Seite.</span></div><div class="p1" style="left:612px;top:100px;width:600px;height:424px"><svg class="dx" id="d3" role="img" aria-label="Rechtwinkliges Dreieck. Die längste Seite ist 10 cm lang. Ein Winkel ist 40 Grad groß. Die Seite gegenüber von diesem Winkel ist gesucht." viewBox="0 0 600 424" width="600" height="424" style="left:0px;top:0px"><path class="fl" d="M46.1 374.0L443.9 374.0L443.9 40.0Z" data-z="0@0" data-a="rein" data-ms="1500"/><g data-z="0@7484" data-a="pop"><path class="keil" d="M170.1 374.0A124 124 0 0 0 141.0 294.3L46.1 374.0Z"/><path class="bo" d="M170.1 374.0A124 124 0 0 0 141.0 294.3"/></g><path class="rw" d="M421.9 374.0v-22h22"/><circle cx="432.9" cy="363.0" r="2.6" fill="var(--tinte)"/><path class="um" d="M46.1 374.0L443.9 374.0L443.9 40.0Z" data-z="0@0" data-a="zug" data-ms="1500" data-funke="1"/><path class="li" id="d3LA" style="--f:var(--orange)" d="M46.1 374.0L443.9 374.0" data-z="0@1900" data-a="zug" data-ms="800" data-puls="2@7484"/><path class="li" id="d3LG" style="--f:var(--orange)" d="M443.9 374.0L443.9 40.0" data-z="0@1900" data-a="zug" data-ms="800" data-puls="2@5356"/><path class="li" id="d3LH" style="--f:var(--gruen)" d="M46.1 374.0L443.9 40.0" data-z="0@4505" data-a="zug" data-ms="800" data-puls="2@4505,3@5356"/><text id="d3H" class="" style="--f:var(--gruen)" x="234.7" y="194.7" text-anchor="end" data-z="0@4505" data-a="pop" data-puls="3@5356">10 cm</text><text id="d3G" class="" style="--f:var(--orange)" x="461.9" y="217.0" text-anchor="start" data-z="0@2000" data-a="pop" data-w="2@4931" data-puls="1@2803"><tspan style="font-size:46px;fill:var(--rwb)">?</tspan></text><text id="d3G1" class="" style="--f:var(--orange)" x="461.9" y="217.0" text-anchor="start" data-z="2@4931" data-a="pop" data-puls="1@2803"><tspan class="kurs">a</tspan> = ?</text><text id="d3A" class="" style="--f:var(--orange)" x="245.0" y="418.0" text-anchor="middle" data-z="2@7059" data-a="pop"><tspan class="kurs">b</tspan> = ?</text><text id="d3W" class="w" style="--f:var(--orange)" x="100.1" y="359.0" text-anchor="start" data-z="0@7484" data-a="pop">40°</text></svg></div></div>
 <script>
 (function(){
   function weiter(sec){ var d=RWB.daten(), off=0, si=[].indexOf.call(document.querySelectorAll('.seite'),sec); for(var j=0;j<si;j++) off+=d.seiten[j].schritte; return off; }
@@ -819,31 +920,23 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',los); else setTimeout(los,0);
 })();
 </script>
-</div>
-<div class="ton">
+  <div class="ton">
 <p data-tts="Hier ist Dreieck drei. Es hat auch einen rechten Winkel. Die Hypotenuse ist zehn Zentimeter lang. Und ein Winkel ist vierzig Grad groß.">Hier ist Dreieck 3. Es hat auch einen rechten Winkel. Die Hypotenuse ist 10 cm lang. Und ein Winkel ist 40° groß.</p>
 <p data-warte data-tts="Wir suchen die Seite mit dem Fragezeichen. Hilft hier der Satz des Pythagoras? Denk kurz nach. Klick dann deine Antwort an.">Wir suchen die Seite mit dem Fragezeichen. Hilft hier der Satz des Pythagoras? Denk kurz nach. Klick dann deine Antwort an.</p>
 <p data-tts="Wir setzen ein und schauen nach. Für c nehmen wir zehn. Aber a kennen wir nicht. Und b kennen wir auch nicht.">Wir setzen ein und schauen nach. Für <i>c</i> nehmen wir 10. Aber <i>a</i> kennen wir nicht. Und <i>b</i> kennen wir auch nicht.</p>
 <p data-tts="Für den Satz des Pythagoras brauchst du zwei Seiten. Wir kennen hier nur eine Seite. So geht es also nicht. Was machen wir jetzt?">Für den Satz des Pythagoras brauchst du zwei Seiten. Wir kennen hier nur eine Seite. So geht es also nicht. Was machen wir jetzt?</p>
 </div>
 </section>
-<section class="seite" data-tab="Wie weiter?">
-<style>.wz{background:var(--rwb);color:#fff;border-radius:var(--r2);padding:20px 8px;text-align:center;font-size:27px;font-weight:700}</style><div class="auge">Ausblick</div>
-<h2>Der Winkel hilft uns weiter</h2>
-<div class="inhalt">
 
-<div class="zwei" style="--rechts:500px;gap:30px;align-items:start">
- <div style="display:grid;gap:18px;align-content:start;margin-top:6px">
-  <div class="karte weiss" style="font-size:25px;line-height:1.5">Wir kennen eine Seite und <b style="color:var(--lila)">einen Winkel</b>.</div>
-  <div data-s="1" style="display:grid;gap:14px"><div style="font-size:25px;font-weight:700">Dafür gibt es drei neue Werkzeuge:</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
-   <div class="wz" data-blink="1@5356">Sinus</div><div class="wz" data-blink="1@5781">Kosinus</div><div class="wz" data-blink="1@6632">Tangens</div></div></div>
-  <div class="antwort hinw" data-s="2"><svg><use href="#i-pfeil"/></svg><span>Weiter geht es in der nächsten Präsentation.</span></div>
- </div>
- <svg class="sz" viewBox="0 0 500 390" width="500" height="390" role="img" aria-label="Rechtwinkliges Dreieck. Die längste Seite ist 10 cm lang. Ein Winkel ist 40 Grad groß. Die Seite gegenüber von diesem Winkel ist gesucht." ><polygon points="26.0,340.0 378.4,340.0 378.4,44.3" class="fuell" /><path d="M26,340 L144,340 A118,118 0 0 0 116.4,264.2 Z" class="wi" data-blink="0@4930"/><g ><path d="M354.4,340.0 V316.0 H378.4" class="rw"/><circle cx="367.6" cy="329.2" r="2.6" class="rwp"/></g><line x1="26.0" y1="340.0" x2="378.4" y2="340.0" class="s k" /><line x1="378.4" y1="340.0" x2="378.4" y2="44.3" class="s k" /><line x1="26.0" y1="340.0" x2="378.4" y2="44.3" class="s h" /><text x="97.4" y="325.0" text-anchor="middle" class="twi" >40°</text><text x="188.2" y="178.2" text-anchor="end" class="th" >10 cm</text><text x="392.4" y="204.2" text-anchor="start" class="tq" >?</text></svg>
-</div>
-</div>
-<div class="ton">
+<section class="seite v2" data-v="weiter" data-tab="Wie weiter?">
+  <div class="karo"></div>
+  <div class="auge">Ausblick</div>
+  <h2>Der Winkel hilft uns weiter</h2>
+  <div class="bu"><div class="karte weiss" style="left:32px;top:112px;width:572px;box-sizing:border-box;font-size:27px;line-height:1.4">Wir kennen eine Seite und <b class="ib" style="color:var(--lila)" data-puls="0@4931">einen Winkel</b>.</div>
+<div style="left:32px;top:220px;font-size:28px;font-weight:700" data-z="1@4080">Dafür gibt es drei neue Werkzeuge:</div><div class="wz1" style="left:32px;top:276px" data-z="1@5356" data-a="pop">Sinus</div><div class="wz1" style="left:226px;top:276px" data-z="1@5782" data-a="pop">Kosinus</div><div class="wz1" style="left:420px;top:276px" data-z="1@6633" data-a="pop">Tangens</div>
+<div class="antwort hin1" data-z="2@3654" style="left:32px;top:420px"><svg style="position:static"><use href="#i-pfeil"/></svg><span>Weiter geht es in der nächsten Präsentation.</span></div><div class="p1" style="left:612px;top:100px;width:600px;height:424px"><svg class="dx" id="d4" role="img" aria-label="Rechtwinkliges Dreieck. Die längste Seite ist 10 cm lang. Ein Winkel ist 40 Grad groß. Die Seite gegenüber von diesem Winkel ist gesucht." viewBox="0 0 600 424" width="600" height="424" style="left:0px;top:0px"><path class="fl" d="M46.1 374.0L443.9 374.0L443.9 40.0Z"/><g><path class="keil" d="M170.1 374.0A124 124 0 0 0 141.0 294.3L46.1 374.0Z"/><path class="bo" d="M170.1 374.0A124 124 0 0 0 141.0 294.3"/></g><path class="rw" d="M421.9 374.0v-22h22"/><circle cx="432.9" cy="363.0" r="2.6" fill="var(--tinte)"/><path class="um" d="M46.1 374.0L443.9 374.0L443.9 40.0Z"/><path class="li" id="d4LA" style="--f:var(--orange)" d="M46.1 374.0L443.9 374.0" data-ms="800"/><path class="li" id="d4LG" style="--f:var(--orange)" d="M443.9 374.0L443.9 40.0" data-ms="800"/><path class="li" id="d4LH" style="--f:var(--gruen)" d="M46.1 374.0L443.9 40.0" data-ms="800" data-puls="1@1952"/><text id="d4H" class="" style="--f:var(--gruen)" x="234.7" y="194.7" text-anchor="end">10 cm</text><text id="d4G" class="" style="--f:var(--orange)" x="461.9" y="217.0" text-anchor="start"><tspan style="font-size:46px;fill:var(--rwb)">?</tspan></text><text id="d4W" class="w" style="--f:var(--orange)" x="100.1" y="359.0" text-anchor="start" data-puls="0@4931,1@676">40°</text></svg></div></div>
+<style>.v2 .wz1{width:184px;height:110px;border-radius:18px;background:var(--rwb);color:#fff;display:grid;place-items:center;font-size:33px;font-weight:700;box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 26px rgba(31,95,175,.5)}</style>
+  <div class="ton">
 <p data-tts="Schau noch einmal auf das Dreieck. Wir kennen ja auch einen Winkel. Den haben wir noch nicht benutzt.">Schau noch einmal auf das Dreieck. Wir kennen ja auch einen Winkel. Den haben wir noch nicht benutzt.</p>
 <p data-tts="Mit einem Winkel und einer Seite kann man rechnen. Dafür brauchst du Sinus, Kosinus und Tangens.">Mit einem Winkel und einer Seite kann man rechnen. Dafür brauchst du Sinus, Kosinus und Tangens.</p>
 <p data-tts="Keine Sorge, das lernst du Schritt für Schritt. Weiter geht es in der nächsten Präsentation. Bis gleich!">Keine Sorge, das lernst du Schritt für Schritt. Weiter geht es in der nächsten Präsentation. Bis gleich!</p>

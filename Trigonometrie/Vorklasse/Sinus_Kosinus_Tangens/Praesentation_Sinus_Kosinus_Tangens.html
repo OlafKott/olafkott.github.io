@@ -723,6 +723,129 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   };
 })();
 </script>
+  <script>
+window.RWBSCHRITT = window.RWBSCHRITT || [];
+(function(){ var alt = -1;
+  setInterval(function(){ if (!window.RWB) return; var d = RWB.daten(); if (d.i === alt) return; var vor = alt; alt = d.i;
+    var off = 0, si = 0; for (; si < d.seiten.length; si++) { if (d.i < off + d.seiten[si].schritte) break; off += d.seiten[si].schritte; }
+    var sec = document.querySelectorAll('.seite')[si]; RWBSCHRITT.forEach(function(f){ f(sec, d.i - off, d.i === vor + 1); }); }, 60);
+})();
+</script><style>
+/* Version 2: Bühne im Stil der Referenzvideos, Farben und Rahmen der RWB-Präsentation */
+.karo{position:absolute;inset:0;border-radius:var(--r3);pointer-events:none;background:linear-gradient(90deg,rgba(31,95,175,.07) 1.5px,transparent 1.5px) 0 0/44px 44px,linear-gradient(rgba(31,95,175,.07) 1.5px,transparent 1.5px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%);mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%)}
+.seite.v2>.auge,.seite.v2>h2{position:relative;z-index:2}
+/* Alte Regeln mit gleichem Klassennamen abschalten; die neuen Regeln gelten nur auf umgebauten Seiten (.v2) */
+.v2 :is(.fk,.zk,.tb,.kach,.zei,.fz,.pi){all:revert;box-sizing:border-box;margin:0}
+.v2 .bu{position:absolute;inset:0;z-index:1} .v2 .bu>*{position:absolute} .v2 .bu svg{overflow:hidden}
+.v2 [data-z]:not(.da){visibility:hidden!important}
+.v2 .bu svg [data-z]{transform-box:fill-box;transform-origin:center}
+.ib{display:inline-block}
+.v2 .fk{display:flex;align-items:center;justify-content:center;gap:40px;background:#fff;border:3px solid var(--rwb);border-radius:20px;box-shadow:0 0 28px rgba(31,95,175,.24);font-family:var(--mathe);font-size:62px;line-height:1;white-space:nowrap}
+.v2 .hoch{color:var(--rwb);font-weight:700;font-size:.62em;vertical-align:.58em;line-height:0;display:inline-block} .v2 .hoch>span{display:inline-block;line-height:1}
+.v2 .pi{display:inline-block;white-space:nowrap;background:#fff;border-radius:12px;padding:6px 17px;font-size:25px;font-weight:700;line-height:1.25;box-shadow:0 3px 14px rgba(24,24,32,.22);color:var(--f,var(--tinte))}
+.v2 .pi.g{font-size:38px;padding:7px 26px 9px;border-radius:16px;color:#fff;background:var(--f,var(--rwb));box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 30px color-mix(in srgb,var(--f,var(--rwb)) 60%,transparent)}
+.v2 .mitt{display:flex;align-items:center;justify-content:center}
+.v2 .zk{display:flex;align-items:center;justify-content:center;background:var(--flaeche);border-radius:20px;font-family:var(--mathe);font-size:41px;white-space:nowrap}
+.v2 .zk>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.v2 .zk .hin{font-family:var(--text);font-size:21px;line-height:1.2;color:var(--grau1)} .v2 .erg{color:var(--gruen);font-weight:700}
+.fok{animation:fok 1.1s ease-in-out infinite;border-radius:12px}
+@keyframes fok{0%,100%{box-shadow:0 0 0 3px rgba(255,190,0,.55),0 0 12px rgba(255,190,0,.3)}50%{box-shadow:0 0 0 6px #FFC400,0 0 26px rgba(255,180,0,.75)}}
+.v2 .tb{border-collapse:separate;border-spacing:0;table-layout:fixed;font-family:var(--mathe);font-size:33px;text-align:center}
+.v2 .tb th,.v2 .tb td{border:1.5px solid var(--grau3);height:56px;padding:0;font-weight:400;background:#fff} .v2 .tb th{width:112px;background:var(--rwb-h)} .v2 .tb tr:first-child td{background:var(--flaeche)} .v2 .tb b{color:var(--gruen);display:inline-block}
+.v2 .tb td{transition:background .3s} .v2 .tb td.hier{background:#FFF1C2!important}
+.v2 .ne .r{stroke:rgba(24,24,32,.1);stroke-width:1.2} .v2 .ne .a{stroke:#3A3D45;stroke-width:2.6} .v2 .ne .p{fill:#3A3D45} .v2 .ne text{font-family:var(--mathe);font-size:17px;fill:#3A3D45} .v2 .ne .n{font-size:22px;font-style:italic}
+.v2 .ku{fill:none;stroke:var(--rwb);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(31,95,175,.5))}
+.v2 .ku.grau{stroke:var(--grau2);stroke-width:4;filter:none} .v2 .ku.st{stroke-dasharray:9 8;stroke-width:3.5}
+.v2 .li{fill:none;stroke:var(--f);stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--f) 60%,transparent))} .v2 .li.h{stroke-width:3;stroke-dasharray:7 7;filter:none}
+.v2 .pt{fill:#fff;stroke:var(--f);stroke-width:5.5;filter:drop-shadow(0 0 7px var(--f))}
+.v2 .ri{fill:none;stroke:var(--f);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:ri 1.8s ease-out infinite} @keyframes ri{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.v2 .sx{font-family:var(--mathe);font-size:25px;font-weight:700;fill:var(--f);paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round} .v2 .sx.w{font-family:var(--text)} .v2 .sx.gr{font-size:36px}
+.v2 .fu{fill:#fff;stroke:#FFC400;stroke-width:4;filter:drop-shadow(0 0 8px #FFB000)}
+.v2 .zo{transform-box:view-box;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.v2 .kach{display:grid;grid-template-columns:235px 225px 1fr;align-items:center;background:#fff;border:2.5px solid var(--grau3);border-radius:18px;padding:0 22px;font-size:26px;transition:border-color .3s,box-shadow .3s} .v2 .kach.jetzt{border-color:var(--rwb);box-shadow:0 0 22px rgba(31,95,175,.22)}
+.v2 .kach span{display:flex;align-items:center;gap:10px} .v2 .kach b{font-family:var(--mathe);font-size:42px;line-height:1;min-width:24px} .v2 .kach svg{width:29px;height:29px} .v2 .kach .q{justify-content:flex-end;color:var(--grau1);font-family:var(--mathe);font-size:27px}
+.v2 .fz{display:grid;grid-template-columns:172px 104px 122px 100px;align-items:center;font-family:var(--mathe);font-size:52px;line-height:1;white-space:nowrap;column-gap:14px} .v2 .fz>span:first-child{text-align:right} .v2 .fz .ib{padding:6px 5px}
+.v2 .zei{background:#fff;border:2.5px solid var(--grau3);border-radius:20px;display:flex;align-items:center}
+.v2 .zei .ws{display:flex;gap:16px;margin-left:34px} .v2 .ws .wert{font-size:33px;width:162px;justify-content:center;text-align:center;display:inline-block;padding:10px 0}
+.v2 .hero{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.v2 .tot{position:relative;color:var(--grau2)!important;transition:color .4s} .v2 .tot *{color:inherit!important} .v2 .tot::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:5px;border-radius:3px;background:var(--rot);transform:rotate(-14deg);animation:herein .3s ease both}
+@media (prefers-reduced-motion:reduce){.v2 .ri,.fok{animation:none}.v2 .zo,.v2 .hero{transition:none}}
+
+.v2 .lk{width:640px} .v2 .lk .eq{--eq-x:0}
+.v2 .bu svg.dx{overflow:visible} .v2 .dx text{font-family:var(--text);font-size:30px;font-weight:700;fill:var(--f,var(--tinte));paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.v2 .dx .kurs{font-family:var(--mathe);font-style:italic;font-size:1.14em} .v2 .dx text.w{fill:#B34700} .v2 .dx text.w .kurs{font-size:1.28em}
+.v2 .dx .um{fill:none;stroke:var(--tinte);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round} .v2 .dx .fl{fill:#F4F7FC}
+.v2 .dx .li{stroke-width:9} .v2 .dx .rw{fill:none;stroke:var(--tinte);stroke-width:3} .v2 .dx .keil{fill:#FFE6CC;stroke:none} .v2 .dx .bo{fill:none;stroke:var(--orange);stroke-width:3.5}
+.v2 .gs{display:flex;gap:34px;background:var(--flaeche);border-radius:14px;padding:8px 18px;font-size:22px;line-height:1.3;white-space:nowrap} .v2 .gs b.g{color:var(--grau1);margin-right:10px}
+.v2 .gl .kl{margin-left:.13em} .v2 .gl .platz1{justify-items:start;align-items:start}
+</style><script>
+/* Version 2: data-z="Schritt@ms" erscheint, data-w="Schritt@ms" geht weg, data-a Art des Auftritts, data-fokus="Schritt@von-bis" leuchtender Rahmen.
+   Beim Springen zu einem Schritt steht sofort der fertige Zustand. */
+window.V2 = (function(){
+  var ruhe = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), uhren = [], ani = [], lauf = 0, NS = 'http://www.w3.org/2000/svg';
+  function nach(ms, f){ uhren.push(setTimeout(f, ms)); }
+  function glatt(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+  function anim(ms, warte, fn, ende){ var id = lauf, t0 = null; (function f(now){ if (id !== lauf) return; if (now) { if (t0 === null) t0 = now + warte; var t = Math.min(1, (now - t0)/ms); if (t >= 0) fn(t); if (t >= 1) { if (ende) ende(); return; } } requestAnimationFrame(f); })(); }
+  function los(e, kf, o){ var a = e.animate(kf, o); ani.push(a); return a; }
+  function mass(e){ return document.getElementById('buehne').getBoundingClientRect().width / 1280; }
+  function auftritt(e){ var a = e.dataset.a || 'rein', ms = +e.dataset.ms || 0;
+    if (a === 'flug') { var q = document.querySelector(e.dataset.von), r = q && q.getBoundingClientRect(), z = e.getBoundingClientRect(), m = mass(e); if (!r || !r.width || !z.width) a = 'pop'; else {
+      var dx = (r.left + r.width/2 - z.left - z.width/2)/m, dy = (r.top + r.height/2 - z.top - z.height/2)/m, h = -Math.min(70, Math.hypot(dx, dy)*.28);
+      los(e, [{ transform:'translate(' + dx + 'px,' + dy + 'px) scale(.7)', opacity:.2 }, { transform:'translate(' + dx*.5 + 'px,' + (dy*.5 + h) + 'px) scale(1.5)', opacity:1, offset:.5 }, { transform:'translate(0,0) scale(1.15)', offset:.88 }, { transform:'none' }], { duration:ms || 850, easing:'ease-in-out' }); return; } }
+    if (a === 'hoch') { los(e, [{ transform:'translate(250px,90px) scale(4)', opacity:0 }, { transform:'translate(210px,30px) scale(4)', opacity:1, offset:.25 }, { transform:'translate(70px,-40px) scale(2.4)', offset:.65 }, { transform:'scale(1.3)', offset:.88 }, { transform:'none' }], { duration:1300, easing:'ease-in-out' }); return; }
+    if (a === 'pop') { los(e, [{ transform:'scale(.3)', opacity:0 }, { transform:'scale(1.14)', opacity:1, offset:.6 }, { transform:'none' }], { duration:ms || 480, easing:'ease-out' }); return; }
+    if (a === 'zug') { var L = e.getTotalLength(), strich = e.classList.contains('h'); if (strich) { los(e, [{ opacity:0 }, { opacity:1 }], { duration:400 }); return; }
+      los(e, [{ strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:L }, { strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:0 }], { duration:ms || 900, easing:'linear' });
+      if (e.dataset.funke) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 10); c.setAttribute('class', 'fu'); e.parentNode.appendChild(c); funken.push(c); anim(ms || 900, 0, function(t){ var p = e.getPointAtLength(L*t); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); }, function(){ c.remove(); }); } return; }
+    los(e, [{ transform:'translateY(14px)', opacity:0 }, { transform:'none', opacity:1 }], { duration:ms || 420, easing:'ease-out' }); }
+  var funken = [], seiten = {}, pz = function(s){ var p = s.split('@'); return [+p[0], +(p[1] || 0)]; };
+  RWBSCHRITT.push(function(S, k, vor){ lauf++; uhren.forEach(clearTimeout); uhren = []; ani.forEach(function(a){ a.cancel(); }); ani = []; funken.forEach(function(c){ c.remove(); }); funken = [];
+    var sp = (vor || k === 0) && !ruhe;
+    if (S.classList.contains('v2')) S.querySelectorAll('[data-z]').forEach(function(e){ var z = pz(e.dataset.z), w = e.dataset.w ? pz(e.dataset.w) : [99, 0];
+      var da = (z[0] < k || z[0] === k && !sp) && !(w[0] < k || w[0] === k && !sp); e.classList.toggle('da', da);
+      if (sp && z[0] === k) nach(z[1], function(){ e.classList.add('da'); auftritt(e); });
+      if (sp && w[0] === k) nach(w[1], function(){ e.classList.remove('da'); }); });
+    document.querySelectorAll('.fok').forEach(function(e){ e.classList.remove('fok'); });
+    if (sp) S.querySelectorAll('[data-fokus]').forEach(function(e){ e.dataset.fokus.split(',').forEach(function(q){ var p = q.split('@'), b = p[1].split('-'); if (+p[0] !== k) return; nach(+b[0], function(){ e.classList.add('fok'); }); nach(+b[1], function(){ e.classList.remove('fok'); }); }); });
+    S.querySelectorAll('[data-zoom]').forEach(function(e){ var f = e.dataset.zoom.split(';'), set = function(v){ e.style.transform = 'scale(' + v + ')'; }; set(1); var l = 1;
+      f.forEach(function(q){ var p = q.split(':'), z = pz(p[0]); if (z[0] < k) l = +p[1]; else if (z[0] === k) { if (sp) nach(z[1], function(){ set(p[1]); }); else l = +p[1]; } }); set(l); });
+    if (seiten[S.dataset.v]) seiten[S.dataset.v](k, sp, S); });
+  function graph(id){ var svg = document.getElementById(id), c = JSON.parse(svg.dataset.n);
+    var X = function(x){ return (x - c.x[0])*c.u; }, Y = function(y){ return (c.y[1] - y)*c.u; };
+    return { X:X, Y:Y, pfad:function(f){ var d = '', auf = false; for (var i = 0; i <= 300; i++) { var x = c.x[0] + (c.x[1] - c.x[0])*i/300, y = f(x); if (y > c.y[1] + 3 || y < c.y[0] - 3) { auf = false; continue; } d += (auf ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); auf = true; } return d; },
+      neu:function(n, at, el){ var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); (el || svg).appendChild(e); return e; } }; }
+  return { ruhe:ruhe, nach:nach, anim:anim, glatt:glatt, graph:graph, seiten:seiten };
+})();
+</script><script>
+/* Zusatz: data-fl="Schritt@ms:#quelle" fliegt von der Quelle an seinen Platz, data-da="Schritt@ms" erscheint später im Schritt (beides auch in Zeilen mit data-s),
+   data-puls="Schritt@ms,…" leuchtet kurz auf. Beim Springen steht sofort der fertige Zustand. */
+(function(){
+  var ani = [];
+  function los(e, kf, o){ o.fill = o.fill || 'backwards'; ani.push(e.animate(kf, o)); }
+  function teile(s){ return s.split(',').map(function(q){ var m = q.match(/^(\d+)@(\d+)(?::(.*))?$/); return [+m[1], +m[2], m[3]]; }); }
+  function mitte(e){ var r = e.getBoundingClientRect(); return r.width || r.height ? [r.left + r.width/2, r.top + r.height/2] : null; }
+  window.TRIG = { los:los, seiten:{} };
+  RWBSCHRITT.push(function(S, k, vor){
+    ani.forEach(function(a){ a.cancel(); }); ani = [];
+    if (TRIG.seiten[S.dataset.v]) TRIG.seiten[S.dataset.v](k, (vor || k === 0) && !V2.ruhe, S);
+    if (!(vor || k === 0) || V2.ruhe) return;
+    var m = document.getElementById('buehne').getBoundingClientRect().width / 1280;
+    S.querySelectorAll('[data-da]').forEach(function(e){ teile(e.dataset.da).forEach(function(p){ if (p[0] !== k) return;
+      los(e, [{ opacity:0, transform:'translateY(12px)' }, { opacity:1, transform:'none' }], { delay:p[1], duration:450, easing:'ease-out' }); }); });
+    S.querySelectorAll('[data-erg]').forEach(function(e){ teile(e.dataset.erg).forEach(function(p){ if (p[0] !== k) return;
+      e.querySelectorAll('.erg-rahmen,.er.erg > *').forEach(function(x){ los(x, [{ opacity:0, transform:'scale(.8)' }, { opacity:1, transform:'scale(1.06)', offset:.6 }, { opacity:1, transform:'none' }], { delay:p[1], duration:550, easing:'ease-out' }); }); }); });
+    S.querySelectorAll('[data-fl]').forEach(function(e){ teile(e.dataset.fl).forEach(function(p){ if (p[0] !== k) return;
+      var q = S.querySelector(p[2]), a = q && mitte(q), z = mitte(e); if (!a || !z) { los(e, [{ opacity:0 }, { opacity:1 }], { delay:p[1], duration:400 }); return; }
+      var dx = (a[0] - z[0])/m, dy = (a[1] - z[1])/m, h = -Math.min(70, Math.hypot(dx, dy)*.22);
+      los(e, [{ opacity:0, transform:'translate(' + dx + 'px,' + dy + 'px) scale(1)' }, { opacity:1, transform:'translate(' + dx + 'px,' + dy + 'px) scale(1.15)', offset:.12 },
+        { transform:'translate(' + dx*.5 + 'px,' + (dy*.5 + h) + 'px) scale(1.5)', offset:.55 }, { transform:'translate(0,0) scale(1.12)', offset:.9 }, { opacity:1, transform:'none' }], { delay:p[1], duration:1100, easing:'ease-in-out' });
+      var g = q.tagName === 'text' || q.tagName === 'tspan' ? null : q; if (g && g.animate) los(g, [{ filter:'none' }, { filter:'drop-shadow(0 0 7px #FFB000)' }, { filter:'none' }], { delay:Math.max(0, p[1] - 200), duration:900 }); }); });
+    S.querySelectorAll('[data-puls]').forEach(function(e){ teile(e.dataset.puls).forEach(function(p){ if (p[0] !== k) return;
+      if (e.classList.contains('li')) los(e, [{ strokeWidth:9 }, { strokeWidth:18, offset:.3 }, { strokeWidth:18, offset:.7 }, { strokeWidth:9 }], { delay:p[1], duration:1500, easing:'ease-in-out' });
+      else { if (e instanceof SVGElement) { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; } los(e, [{ transform:'none' }, { transform:'scale(1.28)', offset:.3 }, { transform:'scale(1.28)', offset:.7 }, { transform:'none' }], { delay:p[1], duration:1500, easing:'ease-in-out' }); } }); });
+  });
+})();
+</script>
   <div class="links">
     <div class="auge">Trigonometrie</div>
     <h1>Sinus, Kosinus und Tangens</h1>
@@ -749,58 +872,31 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 2: Seiten benennen, von α und von β aus -->
-<section class="seite" data-tab="Die Seiten">
+<section class="seite v2" data-v="seiten" data-tab="Die Seiten">
+  <div class="karo"></div>
   <div class="auge">Seiten benennen</div>
   <h2>Die Namen der Seiten</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:540px;gap:36px;margin-top:4px">
-      <div style="display:grid;gap:16px;align-content:start">
-        <ul class="seitenliste">
-          <li><span class="bu H">H</span><span><b class="kH">Hypotenuse</b>Sie liegt gegenüber vom rechten Winkel.<br>Sie ist die längste Seite.</span></li>
-          <li data-s="2" data-blink="5@3654"><span class="bu G">G</span><span><b class="kG">Gegenkathete</b><u>Gegen</u>über vom Winkel <span class="stapel" style="display:inline-grid;vertical-align:baseline"><i class="m" data-bis="4" style="grid-area:1/1">α</i><i class="m" data-s="4" style="grid-area:1/1">β</i></span></span></li>
-          <li data-s="3" data-blink="5@8335"><span class="bu A">A</span><span><b class="kA">Ankathete</b><u>An</u> dem Winkel <span class="stapel" style="display:inline-grid;vertical-align:baseline"><i class="m" data-bis="4" style="grid-area:1/1">α</i><i class="m" data-s="4" style="grid-area:1/1">β</i></span></span></li>
-        </ul>
-        <div class="achtung" data-s="6" style="padding:12px 16px;font-size:21px"><svg><use href="#i-achtung"/></svg><span>Schau immer vom Winkel aus.<br>Anderer Winkel: G und A tauschen.</span></div>
-      </div>
-      <svg class="szene" viewBox="0 0 540 410" width="540" height="410" aria-label="Rechtwinkliges Dreieck. Vom Winkel Alpha aus liegt die Gegenkathete rechts und die Ankathete unten. Vom Winkel Beta aus ist es umgekehrt.">
-        <defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--lila)"/></marker></defs>
-        <g data-s="1"><g data-bis="4"><path class="keil" d="M170,350 A110,110 0 0 0 151.9,289.5 L60,350 Z"/></g></g><g data-s="4"><path class="keil" d="M470,190 A110,110 0 0 1 378.1,140.5 L470,80 Z"/></g>
-        <line class="grau" x1="60" y1="350" x2="470" y2="350" stroke-width="5" stroke-linecap="round"/>
-        <line class="grau" x1="470" y1="350" x2="470" y2="80" stroke-width="5" stroke-linecap="round"/>
-        <path d="M446,350 V326 H470" fill="none" stroke="var(--tinte)" stroke-width="2.5" data-blink="0@4931"/>
-        <circle cx="458" cy="338" r="3" fill="var(--tinte)"/>
-        <!-- von α aus -->
-        <g data-s="1"><g data-bis="4">
-          <path d="M170,350 A110,110 0 0 0 151.9,289.5" fill="none" stroke="var(--orange)" stroke-width="3"/>
-          <text class="mt" x="107" y="342" data-blink="1@8335">α</text>
-        </g></g>
-        <g data-s="2"><g data-bis="4">
-          <line x1="180" y1="316" x2="454" y2="240" stroke="var(--lila)" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#pfs)"/>
-          <line class="sG" x1="470" y1="350" x2="470" y2="80" stroke-width="8" stroke-linecap="round" data-blink="2@400"/>
-          <text class="tG" x="507" y="215" text-anchor="middle" transform="rotate(-90 507 215)">Gegenkathete G</text>
-        </g></g>
-        <g data-s="3"><g data-bis="4">
-          <line class="sA" x1="60" y1="350" x2="470" y2="350" stroke-width="8" stroke-linecap="round" data-blink="3@400"/>
-          <text class="tA" x="265" y="388" text-anchor="middle">Ankathete A</text>
-        </g></g>
-        <!-- von β aus -->
-        <g data-s="4">
-          <path d="M470,190 A110,110 0 0 1 378.1,140.5" fill="none" stroke="var(--orange)" stroke-width="3"/>
-          <text class="mt" x="423" y="158" data-blink="4@3654">β</text>
-        </g>
-        <g data-s="5">
-          <line x1="412" y1="182" x2="296" y2="332" stroke="var(--lila)" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#pfs)"/>
-          <line class="sG" x1="60" y1="350" x2="470" y2="350" stroke-width="8" stroke-linecap="round" data-blink="5@400"/>
-          <text class="tG" x="265" y="388" text-anchor="middle">Gegenkathete G</text>
-          <line class="sA" x1="470" y1="350" x2="470" y2="80" stroke-width="8" stroke-linecap="round" data-blink="5@4505"/>
-          <text class="tA" x="507" y="215" text-anchor="middle" transform="rotate(-90 507 215)">Ankathete A</text>
-        </g>
-        <line class="sH" x1="60" y1="350" x2="470" y2="80" stroke-width="8" stroke-linecap="round" data-blink="0@2803,6@4931"/>
-        <text class="tH" x="240" y="186" text-anchor="middle" transform="rotate(-33.4 240 186)">Hypotenuse H</text>
-      </svg>
-    </div>
-  </div>
+  <div class="bu"><div class="sk" style="--f:var(--gruen);top:108px" data-z="0@2378" data-a="pop"><b>H</b><span><strong>Hypotenuse</strong>Sie liegt gegenüber vom rechten Winkel.<br>Sie ist die längste Seite.</span></div><div class="sk" style="--f:var(--lila);top:226px" data-z="2@4080" data-a="pop"><b>G</b><span><strong>Gegenkathete</strong><u>Gegen</u>über vom Winkel <span class="ib" style="width:.8em"><span style="position:absolute" class="wk" data-z="0@0" data-a="rein" data-w="4@3654">α</span><span class="wk" data-z="4@3654" data-a="pop">β</span></span></span></div><div class="sk" style="--f:var(--rot);top:322px" data-z="3@4080" data-a="pop"><b>A</b><span><strong>Ankathete</strong><u>An</u> dem Winkel <span class="ib" style="width:.8em"><span style="position:absolute" class="wk" data-z="0@0" data-a="rein" data-w="4@3654">α</span><span class="wk" data-z="4@3654" data-a="pop">β</span></span></span></div><div class="achtung" data-z="6@250" style="left:32px;top:426px;width:540px;padding:13px 18px;font-size:23px;box-sizing:border-box"><svg style="position:static"><use href="#i-achtung"/></svg><span>Schau immer vom Winkel aus.<br>Anderer Winkel: G und A tauschen.</span></div><svg class="dx" id="ds" viewBox="36 44 500 366" width="600" height="439" style="left:620px;top:92px" role="img" aria-label="Rechtwinkliges Dreieck. Vom Winkel Alpha aus liegt die Gegenkathete rechts und die Ankathete unten. Vom Winkel Beta aus ist es umgekehrt.">
+<defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--lila)"/></marker></defs>
+<path class="fl" d="M60 350H470V80Z" data-z="0@0" data-a="rein" data-ms="1400"/>
+<g data-z="1@8335" data-a="pop" data-w="4@0"><path class="keil" d="M170,350A110,110 0 0 0 151.9,289.5L60,350Z"/><path class="bo" d="M170,350A110,110 0 0 0 151.9,289.5"/><text class="mt" x="107" y="342" data-puls="2@2378,3@2378">α</text></g>
+<g data-z="4@3654" data-a="pop"><path class="keil" d="M470,190A110,110 0 0 1 378.1,140.5L470,80Z"/><path class="bo" d="M470,190A110,110 0 0 1 378.1,140.5"/><text class="mt" x="423" y="158" data-puls="4@6207">β</text></g>
+<g data-puls="0@4931"><path class="rw" d="M446,350V326H470"/><circle cx="458" cy="338" r="3" fill="var(--tinte)"/></g>
+<path class="um" d="M60 350H470V80Z" data-z="0@0" data-a="zug" data-ms="1400" data-funke="1"/>
+<path class="li" style="--f:#9CA0A8;stroke-width:7" d="M60 350H470V80" data-z="1@250" data-a="zug" data-ms="1200"/>
+<path d="M180 316L450 241" fill="none" stroke="var(--lila)" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#pfs)" data-z="2@1527" data-a="rein" data-w="4@0"/>
+<path class="li" style="--f:var(--lila)" d="M470 350V80" data-z="2@2227" data-a="zug" data-ms="900" data-w="4@0"/>
+<g data-z="2@4080" data-a="pop" data-w="4@0"><text style="--f:var(--lila)" x="511" y="215" text-anchor="middle" transform="rotate(-90 511 215)">Gegenkathete G</text></g>
+<path class="li" style="--f:var(--rot)" d="M60 350H470" data-z="3@1527" data-a="zug" data-ms="900" data-w="4@0"/>
+<text style="--f:var(--rot)" x="265" y="391" text-anchor="middle" data-z="3@4080" data-a="pop" data-w="4@0">Ankathete A</text>
+<path d="M412 182L298 330" fill="none" stroke="var(--lila)" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#pfs)" data-z="5@200" data-a="rein"/>
+<path class="li" style="--f:var(--lila)" d="M60 350H470" data-z="5@676" data-a="zug" data-ms="900"/>
+<text style="--f:var(--lila)" x="265" y="391" text-anchor="middle" data-z="5@3654" data-a="pop">Gegenkathete G</text>
+<path class="li" style="--f:var(--rot)" d="M470 350V80" data-z="5@4080" data-a="zug" data-ms="900"/>
+<g data-z="5@8335" data-a="pop"><text style="--f:var(--rot)" x="511" y="215" text-anchor="middle" transform="rotate(-90 511 215)">Ankathete A</text></g>
+<path class="li" id="dsH" style="--f:var(--gruen)" d="M60 350L470 80" data-z="0@2378" data-a="zug" data-ms="900" data-puls="6@4931"/>
+<g data-z="0@2878" data-a="pop"><text style="--f:var(--gruen)" x="240" y="184" text-anchor="middle" transform="rotate(-33.4 240 184)">Hypotenuse H</text></g></svg></div>
+<style>.v2 .sk{left:32px;width:560px;display:flex;gap:18px;align-items:flex-start;font-size:23px;line-height:1.3}.sk>b{flex:none;width:60px;height:60px;border-radius:14px;background:var(--f);color:#fff;display:grid;place-items:center;font:italic 700 37px var(--mathe);box-shadow:0 0 16px color-mix(in srgb,var(--f) 45%,transparent)}.sk strong{display:block;font-size:28px;color:var(--f);line-height:1.15}.wk{font:italic 700 1.3em/1 var(--mathe);color:#B34700}.v2 .dx text.mt{font-family:var(--mathe);font-style:italic;font-size:44px;fill:#B34700;stroke:none}.v2 #ds text{font-size:25px}.v2 #ds text.mt{font-size:44px}</style>
   <div class="ton">
     <p data-tts="Eine Seite kennst du schon: die Hypotenuse. Sie liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.">Eine Seite kennst du schon: die Hypotenuse. Sie liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.</p>
     <p data-tts="Die beiden anderen Seiten sind die Katheten. Sie bekommen jetzt genauere Namen. Dafür brauchen wir einen Winkel. Wir nehmen Alpha.">Die beiden anderen Seiten sind die Katheten. Sie bekommen jetzt genauere Namen. Dafür brauchen wir einen Winkel. Wir nehmen <i>α</i>.</p>
@@ -812,9 +908,14 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 3: Verhältnis bei 30° -->
-<section class="seite" data-tab="Sinus">
-<script>
+<section class="seite v2" data-v="sinus" data-tab="Sinus">
+  <div class="karo"></div>
+  <div class="auge">Ein Dreieck mit 30°</div>
+  <h2>Wie oft passt G in H?</h2>
+  <div class="bu"><div style="left:32px;top:108px;display:flex;gap:16px"><span class="ib chip" style="--f:var(--orange)" data-z="0@1101" data-a="pop"><i>α</i> = 30°</span><span class="ib chip" style="--f:var(--gruen)" data-z="0@250" data-a="pop">H = 10 cm</span><span class="ib chip" style="--f:var(--lila)" data-z="0@1952" data-a="pop">G = 5 cm</span></div>
+<div class="antwort" data-z="2@250" style="left:32px;top:196px;padding:14px 20px;font-size:26px"><svg style="position:static"><use href="#i-haken"/></svg><span><span class="kG ib">G</span> passt <b>zweimal</b> in <span class="kH ib">H</span>.<br><span class="kG ib">G</span> ist halb so lang wie <span class="kH ib">H</span>.</span></div>
+<div class="fkk" data-z="3@250" data-a="pop" style="left:32px;top:330px;width:556px;height:140px;font-size:42px;box-sizing:border-box" data-fokus="4@1952-9000"><span class="ib" id="si30" data-z="4@2378" data-a="pop">sin 30° =</span><span class="fr"><span class="nu"><span class="kG ib" data-fl="3@3229:#szS .tG">G</span></span><span class="de"><span class="kH ib" data-fl="3@3929:#szS .tH">H</span></span></span><span class="ib" data-da="3@4505">=</span><span class="ib" data-da="3@4505"><span class="fr"><span class="nu"><span class="kG ib" data-fl="3@4505:#szS .tG">5 cm</span></span><span class="de"><span class="kH ib" data-fl="3@5205:#szS .tH">10 cm</span></span></span></span><span class="ib" data-da="3@6207">= <b>0,5</b></span></div><svg class="szene" id="szS" viewBox="0 90 540 326" width="620" height="374" style="left:606px;top:138px" role="img" aria-label="Rechtwinkliges Dreieck mit 30 Grad, H 10 cm und G 5 cm. G wird auf H geklappt und passt genau zweimal hinein."></svg></div>
+<style>.v2 .szene .sG,.v2 .szene .sH{filter:drop-shadow(0 0 6px rgba(60,80,120,.45))}.v2 .bu svg.szene{overflow:visible}.v2 .szene text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;font-size:25px}.v2 .szene g>text{stroke:none}.v2 .fkk{background:#fff;border:3px solid var(--rwb);border-radius:20px;box-shadow:0 0 28px rgba(31,95,175,.22);display:flex;align-items:center;justify-content:center;gap:.28em;font-family:var(--mathe);white-space:nowrap}</style><style>.chip{font:700 31px var(--mathe);color:var(--f);background:color-mix(in srgb,var(--f) 10%,#fff);border-radius:13px;padding:8px 18px}.chip i{font-size:1.15em}</style><script>
 (function(){ var P;
   rwbSzene('szS', function(k, t){
     if (!P) P = rwbDreieck(document.getElementById('szS'));
@@ -825,22 +926,6 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   });
 })();
 </script>
-  <div class="auge">Ein Dreieck mit 30°</div>
-  <h2>Wie oft passt G in H?</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:540px;gap:36px;margin-top:4px">
-      <div style="display:grid;gap:18px;align-content:start">
-        <div class="reihe" style="font-size:27px;gap:14px">
-          <span class="wert o" data-blink="0@1527"><span class="m"><i>α</i> = 30°</span></span>
-          <span class="wert g" data-blink="0@3229"><span class="m">H = 10 cm</span></span>
-          <span class="wert" style="background:#F0EBFB;color:var(--lila)" data-blink="0@5356"><span class="m">G = 5 cm</span></span>
-        </div>
-        <div class="antwort" data-s="2" style="padding:12px 16px;font-size:22px"><svg><use href="#i-haken"/></svg><span><span class="kG">G</span> passt <b>zweimal</b> in <span class="kH">H</span>.<br><span class="kG">G</span> ist halb so lang wie <span class="kH">H</span>.</span></div>
-        <div class="karte" style="padding:14px 20px;justify-self:start" data-s="3" data-blink="4@2378"><div class="fo" style="--fs-formel:36px;white-space:nowrap"><span data-s="4">sin 30° = </span><span class="fr"><span class="nu"><span class="kG">G</span></span><span class="de"><span class="kH">H</span></span></span> = <span class="fr"><span class="nu"><span class="kG">5 cm</span></span><span class="de"><span class="kH">10 cm</span></span></span> = <b>0,5</b></div></div>
-      </div>
-      <svg class="szene" id="szS" viewBox="0 0 540 410" width="540" height="410" aria-label="Rechtwinkliges Dreieck mit 30 Grad, H 10 cm und G 5 cm. G wird auf H geklappt und passt genau zweimal hinein."></svg>
-    </div>
-  </div>
   <div class="ton">
     <p data-tts="Hier ist Alpha dreißig Grad. H ist zehn Zentimeter lang. G ist fünf Zentimeter lang.">Hier ist <i>α</i> = 30°. H ist 10 cm lang. G ist 5 cm lang.</p>
     <p data-tts="Wie oft passt G in H? Wir klappen G auf H. Es passt einmal. Und noch einmal. Genau zweimal!">Wie oft passt G in H? Wir klappen G auf H. Es passt einmal. Und noch einmal. Genau zweimal!</p>
@@ -850,9 +935,12 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 4: Größe ändern -->
-<section class="seite" data-tab="Größe">
-<script>
+<section class="seite v2" data-v="groesse" data-tab="Größe">
+  <div class="karo"></div>
+  <div class="auge">Der Winkel bleibt 30°</div>
+  <h2>Wir ändern die Größe</h2>
+  <div class="bu"><div class="fkk" style="left:32px;top:108px;width:440px;height:122px;font-size:46px;box-sizing:border-box"><span class="fo lauf" style="--fs-formel:46px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG ib">G</span></span><span class="de"><span class="kH ib">H</span></span></span> = <span class="fr" style="min-width:3.4em"><span class="nu"><span class="kG" id="gG">5,0 cm</span></span><span class="de"><span class="kH" id="gH">10,0 cm</span></span></span> = <b class="ib" data-puls="1@8335,2@8335,3@4505">0,5</b></span></div><div class="gk" data-z="1@6633" data-a="rein" style="left:32px;top:246px"><svg viewBox="0 0 90 46" width="90" height="46" style="position:static;display:block"><path d="M26 44h39v-19z" fill="#F4F7FC" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>klein</b><span class="fo" style="--fs-formel:30px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG ib" data-fl="1@6633:#gG">2 cm</span></span><span class="de"><span class="kH ib" data-fl="1@6633:#gH">4 cm</span></span></span> = 0,5</span></div><div class="gk" style="left:222px;top:246px"><svg viewBox="0 0 90 46" width="90" height="46" style="position:static;display:block"><path d="M11 44h69v-34z" fill="#F4F7FC" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>mittel</b><span class="fo" style="--fs-formel:30px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG ib">5 cm</span></span><span class="de"><span class="kH ib">10 cm</span></span></span> = 0,5</span></div><div class="gk" data-z="2@6633" data-a="rein" style="left:412px;top:246px"><svg viewBox="0 0 90 46" width="90" height="46" style="position:static;display:block"><path d="M2 44h86v-43z" fill="#F4F7FC" stroke="var(--tinte)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>groß</b><span class="fo" style="--fs-formel:30px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG ib" data-fl="2@6633:#gG">6 cm</span></span><span class="de"><span class="kH ib" data-fl="2@6633:#gH">12 cm</span></span></span> = 0,5</span></div><div class="antwort" data-z="3@3229" style="left:32px;top:436px;padding:12px 18px;font-size:24px"><svg style="position:static"><use href="#i-haken"/></svg><span><b>Gleicher Winkel, gleiches Verhältnis.</b><br>Die Größe ist egal.</span></div><svg class="szene" id="szG" viewBox="0 90 540 326" width="620" height="374" style="left:606px;top:138px" role="img" aria-label="Das Dreieck mit 30 Grad wird kleiner und größer. G passt immer genau zweimal in H."></svg></div>
+<style>.v2 .gk{width:176px;height:176px;box-sizing:border-box;background:#fff;border:2.5px solid var(--grau3);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.gk>b{font-size:20px}</style><script>
 (function(){ var P, $ = function(i){ return document.getElementById(i); };
   rwbSzene('szG', function(k, t){
     if (!P) P = rwbDreieck($('szG'));
@@ -867,22 +955,6 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   });
 })();
 </script>
-  <div class="auge">Der Winkel bleibt 30°</div>
-  <h2>Wir ändern die Größe</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:540px;gap:36px;margin-top:4px">
-      <div style="display:grid;gap:18px;align-content:start">
-        <div class="karte" style="padding:12px 20px;justify-self:start"><div class="fo lauf" style="--fs-formel:36px"><span class="fr"><span class="nu"><span class="kG">G</span></span><span class="de"><span class="kH">H</span></span></span> = <span class="fr" style="min-width:4.2em"><span class="nu"><span class="kG" id="gG">5,0 cm</span></span><span class="de"><span class="kH" id="gH">10,0 cm</span></span></span> = <b data-blink="1@8335,2@8335,3@4505">0,5</b></div></div>
-        <div style="display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between">
-          <div data-s="1" style="display:grid;gap:6px;justify-items:center"><b style="font-size:20px">klein</b><span class="fo" style="--fs-formel:28px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG">2 cm</span></span><span class="de"><span class="kH">4 cm</span></span></span> = 0,5</span></div>
-          <div style="display:grid;gap:6px;justify-items:center"><b style="font-size:20px">mittel</b><span class="fo" style="--fs-formel:28px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG">5 cm</span></span><span class="de"><span class="kH">10 cm</span></span></span> = 0,5</span></div>
-          <div data-s="2" style="display:grid;gap:6px;justify-items:center"><b style="font-size:20px">groß</b><span class="fo" style="--fs-formel:28px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG">6 cm</span></span><span class="de"><span class="kH">12 cm</span></span></span> = 0,5</span></div>
-        </div>
-        <div class="antwort" data-s="3" style="padding:12px 16px;font-size:22px"><svg><use href="#i-haken"/></svg><span><b>Gleicher Winkel, gleiches Verhältnis.</b><br>Die Größe ist egal.</span></div>
-      </div>
-      <svg class="szene" id="szG" viewBox="0 0 540 410" width="540" height="410" aria-label="Das Dreieck mit 30 Grad wird kleiner und größer. G passt immer genau zweimal in H."></svg>
-    </div>
-  </div>
   <div class="ton">
     <p data-tts="Wir probieren es aus. Der Winkel bleibt dreißig Grad. Nur die Größe ändert sich.">Wir probieren es aus. Der Winkel bleibt 30°. Nur die Größe ändert sich.</p>
     <p data-tts="Das Dreieck wird kleiner. Jetzt ist H vier Zentimeter lang. G ist zwei Zentimeter lang. Das Verhältnis ist wieder null Komma fünf.">Das Dreieck wird kleiner. Jetzt ist H 4 cm lang. G ist 2 cm lang. Das Verhältnis ist wieder 0,5.</p>
@@ -891,9 +963,13 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 5: Winkel ändern -->
-<section class="seite" data-tab="Winkel">
-<script>
+<section class="seite v2" data-v="winkel" data-tab="Winkel">
+  <div class="karo"></div>
+  <div class="auge">H bleibt 10 cm</div>
+  <h2>Wir ändern den Winkel</h2>
+  <div class="bu"><div class="fkk" style="left:32px;top:108px;width:440px;height:122px;font-size:46px;box-sizing:border-box"><span class="fo lauf" style="--fs-formel:46px;white-space:nowrap"><span class="fr"><span class="nu"><span class="kG ib">G</span></span><span class="de"><span class="kH ib">H</span></span></span> = <span class="fr" style="min-width:3.2em"><span class="nu"><span class="kG" id="wG">5,0 cm</span></span><span class="de"><span class="kH">10 cm</span></span></span> <span id="wE">=</span> <b class="ib" id="wR">0,50</b></span></div>
+<div style="left:492px;top:108px;height:122px;display:flex;flex-direction:column;justify-content:center;font-size:23px;line-height:1.25">Winkel:<b id="wW" class="lauf" style="font-size:42px;color:#B34700">30°</b></div><div class="wz2" style="top:250px" data-z="2@7059" data-a="rein"><span>sin 20°</span><span>≈</span><span class="ib" data-fl="2@7359:#wR">0,34</span><small>G ist kurz</small></div><div class="wz2" style="top:306px"><span>sin 30°</span><span>=</span><span class="ib">0,5</span><small></small></div><div class="wz2" style="top:362px" data-z="1@5782" data-a="rein"><span>sin 60°</span><span>≈</span><span class="ib" data-fl="1@6082:#wR">0,87</span><small>G ist lang</small></div><div class="antwort" data-z="3@250" style="left:32px;top:436px;padding:12px 18px;font-size:24px"><svg style="position:static"><use href="#i-haken"/></svg><span><b>Anderer Winkel, anderes Verhältnis.</b><br>Jeder Winkel hat seinen eigenen Sinus.</span></div><svg class="szene" id="szW" viewBox="0 0 540 410" width="560" height="425" style="left:656px;top:96px" role="img" aria-label="Der Winkel wächst von 30 auf 60 Grad und schrumpft auf 20 Grad. H bleibt 10 cm, G wird länger und kürzer."></svg></div>
+<style>.v2 .wz2{left:32px;height:50px;display:grid;grid-template-columns:132px 34px 96px auto;align-items:center;font:38px/1 var(--mathe);white-space:nowrap}.wz2 small{font:700 22px var(--text);color:var(--blau)}</style><script>
 (function(){ var P, $ = function(i){ return document.getElementById(i); };
   rwbSzene('szW', function(k, t){
     if (!P) P = rwbDreieck($('szW'));
@@ -907,23 +983,6 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   });
 })();
 </script>
-  <div class="auge">H bleibt 10 cm</div>
-  <h2>Wir ändern den Winkel</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:540px;gap:36px;margin-top:4px">
-      <div style="display:grid;gap:18px;align-content:start">
-        <div class="karte" style="padding:12px 20px;justify-self:start"><div class="fo lauf" style="--fs-formel:36px"><span class="fr"><span class="nu"><span class="kG">G</span></span><span class="de"><span class="kH">H</span></span></span> = <span class="fr" style="min-width:4.2em"><span class="nu"><span class="kG" id="wG">5,0 cm</span></span><span class="de"><span class="kH">10 cm</span></span></span> <span id="wE">=</span> <b id="wR">0,50</b></div>
-          <div style="font-size:22px;margin-top:6px">Winkel: <b id="wW" class="lauf">30°</b></div></div>
-        <div class="eq" style="--fs-eq:29px;--eq-abstand:.34em;justify-self:start">
-          <div class="er" data-s="2" data-blink="2@7484"><span class="l">sin 20°</span><span class="e">≈</span><span class="r">0,34</span><span class="nb">G ist kurz</span></div>
-          <div class="er"><span class="l">sin 30°</span><span class="e">=</span><span class="r">0,5</span></div>
-          <div class="er" data-s="1" data-blink="1@6207"><span class="l">sin 60°</span><span class="e">≈</span><span class="r">0,87</span><span class="nb">G ist lang</span></div>
-        </div>
-        <div class="antwort" data-s="3" style="padding:12px 16px;font-size:22px"><svg><use href="#i-haken"/></svg><span><b>Anderer Winkel, anderes Verhältnis.</b><br>Jeder Winkel hat seinen eigenen Sinus.</span></div>
-      </div>
-      <svg class="szene" id="szW" viewBox="0 0 540 410" width="540" height="410" aria-label="Der Winkel wächst von 30 auf 60 Grad und schrumpft auf 20 Grad. H bleibt 10 cm, G wird länger und kürzer."></svg>
-    </div>
-  </div>
   <div class="ton">
     <p data-tts="Jetzt bleibt H zehn Zentimeter lang. Dafür drehen wir am Winkel. Schau genau auf G.">Jetzt bleibt H 10 cm lang. Dafür drehen wir am Winkel. Schau genau auf G.</p>
     <p data-tts="Der Winkel wird größer. G wird länger. Bei sechzig Grad ist das Verhältnis ungefähr null Komma acht sieben. G ist fast so lang wie H.">Der Winkel wird größer. G wird länger. Bei 60° ist das Verhältnis ungefähr 0,87. G ist fast so lang wie H.</p>
@@ -932,50 +991,15 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 6: sin, cos, tan und Eselsbrücke -->
-<section class="seite" data-tab="sin cos tan">
-<style>
-  .gag { border-collapse: separate; border-spacing: 14px 10px; font-family: var(--mathe); text-align: center; }
-  .gag td { width: 118px; height: 88px; border-radius: 14px; background: var(--flaeche); font-size: 58px; font-weight: 700; line-height: 1; }
-  .gag th { font-size: 31px; font-weight: 700; height: 44px; }
-  .gag .wer { width: auto; background: none; font: 700 20px/1.25 var(--text); text-align: right; padding-right: 4px; }
-  .gag tr.o td:not(.wer) { box-shadow: inset 0 -4px 0 var(--tinte); }
-</style>
+<section class="seite v2" data-v="sct" data-tab="sin cos tan">
+  <div class="karo"></div>
   <div class="auge">Drei Verhältnisse</div>
   <h2>Sinus, Kosinus und Tangens</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:560px;gap:20px;margin-top:4px">
-      <div style="display:grid;gap:14px;align-content:start">
-        <div class="eq" style="--fs-eq:39px;--eq-abstand:.5em">
-          <div class="er" data-blink="0@676"><span class="l">sin <i>α</i></span><span class="e">=</span><span class="r"><span class="fr"><span class="nu"><span class="kG">G</span></span><span class="de"><span class="kH">H</span></span></span></span><span class="nb">Gegenkathete durch Hypotenuse</span></div>
-          <div class="er" data-s="1"><span class="l">cos <i>α</i></span><span class="e">=</span><span class="r"><span class="fr"><span class="nu"><span class="kA">A</span></span><span class="de"><span class="kH">H</span></span></span></span><span class="nb">Ankathete durch Hypotenuse</span></div>
-          <div class="er" data-s="2"><span class="l">tan <i>α</i></span><span class="e">=</span><span class="r"><span class="fr"><span class="nu"><span class="kG">G</span></span><span class="de"><span class="kA">A</span></span></span></span><span class="nb">Gegenkathete durch Ankathete</span></div>
-        </div>
-      </div>
-      <div style="display:grid">
-      <svg class="szene" data-bis="3" style="grid-area:1/1;justify-self:end" viewBox="0 0 540 410" width="540" height="410" aria-label="Rechtwinkliges Dreieck mit G, A und H vom Winkel Alpha aus.">
-        <path class="keil" d="M170,350 A110,110 0 0 0 151.9,289.5 L60,350 Z"/>
-        <line class="sA" x1="60" y1="350" x2="470" y2="350" stroke-width="8" stroke-linecap="round" data-blink="1@1527,2@2803"/>
-        <line class="sG" x1="470" y1="350" x2="470" y2="80" stroke-width="8" stroke-linecap="round" data-blink="0@3229,2@1952"/>
-        <line class="sH" x1="60" y1="350" x2="470" y2="80" stroke-width="8" stroke-linecap="round" data-blink="0@4080,1@2378"/>
-        <path d="M446,350 V326 H470" fill="none" stroke="var(--tinte)" stroke-width="2.5"/><circle cx="458" cy="338" r="3" fill="var(--tinte)"/>
-        <path d="M170,350 A110,110 0 0 0 151.9,289.5" fill="none" stroke="var(--orange)" stroke-width="3"/>
-        <text class="mt" x="107" y="342">α</text>
-        <text class="tH" x="240" y="190" text-anchor="middle" style="font-size:32px">H</text>
-        <text class="tG" x="490" y="226" style="font-size:32px">G</text>
-        <text class="tA" x="265" y="394" text-anchor="middle" style="font-size:32px">A</text>
-      </svg>
-      <div data-s="3" style="grid-area:1/1;display:grid;gap:14px;align-content:start;justify-items:end">
-        <table class="gag">
-          <tr class="k"><th></th><th data-s="4" data-blink="4@1527">sin</th><th data-s="4" data-blink="4@1952">cos</th><th data-s="4" data-blink="4@2378">tan</th></tr>
-          <tr class="o"><td class="wer">Der Lehrer<br>macht einen</td><td class="kG" data-blink="3@5782,4@1527">G</td><td class="kA" data-blink="3@5782,4@1952">A</td><td class="kG" data-blink="3@5782,4@2378">G</td></tr>
-          <tr><td class="wer">Die Klasse<br>lacht:</td><td class="kH" data-blink="3@7484,4@1527">H</td><td class="kH" data-blink="3@7484,4@1952">H</td><td class="kA" data-blink="3@7484,4@2378">A</td></tr>
-        </table>
-        <div class="tipp" data-s="4" style="padding:12px 16px;font-size:21px"><svg><use href="#i-birne"/></svg><span>Lies jede Spalte von oben nach unten.</span></div>
-      </div>
-      </div>
-    </div>
-  </div>
+  <div class="bu"><div class="vz" style="top:112px" data-z="0@250"><span>sin <i>α</i></span><span>=</span><span class="fr"><span class="nu"><span class="kG ib" data-fl="0@3229:#scG" >G</span></span><span class="de"><span class="kH ib" data-fl="0@4080:#scH" >H</span></span></span><small>Gegenkathete durch Hypotenuse</small></div><div class="vz" style="top:246px" data-z="1@150"><span>cos <i>α</i></span><span>=</span><span class="fr"><span class="nu"><span class="kA ib" data-fl="1@1527:#scA" >A</span></span><span class="de"><span class="kH ib" data-fl="1@2378:#scH" >H</span></span></span><small>Ankathete durch Hypotenuse</small></div><div class="vz" style="top:380px" data-z="2@150"><span>tan <i>α</i></span><span>=</span><span class="fr"><span class="nu"><span class="kG ib" data-fl="2@1952:#scG" >G</span></span><span class="de"><span class="kA ib" data-fl="2@2803:#scA" >A</span></span></span><small>Gegenkathete durch Ankathete</small></div><div data-z="0@0" data-a="rein" data-w="3@0" style="left:640px;top:100px;width:568px;height:424px"><svg class="dx" id="sc" role="img" aria-label="Rechtwinkliges Dreieck mit G, A und H vom Winkel Alpha aus." viewBox="0 0 568 424" width="568" height="424" style="left:0px;top:0px"><path class="fl" d="M30.0 368.0L508.0 368.0L508.0 53.2Z"/><g><path class="keil" d="M142.0 368.0A112 112 0 0 0 123.5 306.4L30.0 368.0Z"/><path class="bo" d="M142.0 368.0A112 112 0 0 0 123.5 306.4"/></g><path class="rw" d="M486.0 368.0v-22h22"/><circle cx="497.0" cy="357.0" r="2.6" fill="var(--tinte)"/><path class="um" d="M30.0 368.0L508.0 368.0L508.0 53.2Z"/><path class="li" id="scLA" style="--f:var(--rot)" d="M30.0 368.0L508.0 368.0" data-ms="800" data-puls="1@1527,2@2803"/><path class="li" id="scLG" style="--f:var(--lila)" d="M508.0 368.0L508.0 53.2" data-ms="800" data-puls="0@3229,2@1952"/><path class="li" id="scLH" style="--f:var(--gruen)" d="M30.0 368.0L508.0 53.2" data-ms="800" data-puls="0@4080,1@2378"/><text id="scA" class="" style="--f:var(--rot)" x="269.0" y="412.0" text-anchor="middle" data-puls="1@1527,2@2803">A</text><text id="scG" class="" style="--f:var(--lila)" x="526.0" y="220.6" text-anchor="start" data-puls="0@3229,2@1952">G</text><text id="scH" class="" style="--f:var(--gruen)" x="260.2" y="197.2" text-anchor="end" data-puls="0@4080,1@2378">H</text><text id="scW" class="w" style="--f:var(--orange)" x="78.0" y="353.0" text-anchor="start"><tspan class="kurs">α</tspan></text></svg></div><table class="gag" data-z="3@250" data-a="rein" style="left:640px;top:96px"><tr><th></th><th><span class="ib" data-z="4@1527" data-a="pop">sin</span></th><th><span class="ib" data-z="4@1952" data-a="pop">cos</span></th><th><span class="ib" data-z="4@2378" data-a="pop">tan</span></th></tr>
+<tr class="o"><td class="wer">Der Lehrer<br>macht einen</td><td><span class="kG ib" data-da="3@5782" data-puls="4@5782" style="display:inline-block">G</span></td><td><span class="kA ib" data-da="3@6132" data-puls="4@8761" style="display:inline-block">A</span></td><td><span class="kG ib" data-da="3@6482" data-puls="4@10888" style="display:inline-block">G</span></td></tr>
+<tr><td class="wer">Die Klasse<br>lacht:</td><td><span class="kH ib" data-da="3@7484" data-puls="4@6382" style="display:inline-block">H</span></td><td><span class="kH ib" data-da="3@7834" data-puls="4@9361" style="display:inline-block">H</span></td><td><span class="kA ib" data-da="3@8184" data-puls="4@11488" style="display:inline-block">A</span></td></tr></table>
+<div class="tipp" data-z="4@2803" style="left:768px;top:440px;padding:13px 18px;font-size:23px"><svg style="position:static"><use href="#i-birne"/></svg><span>Lies jede Spalte von oben nach unten.</span></div></div>
+<style>.v2 .vz{left:32px;height:120px;display:grid;grid-template-columns:132px 46px 66px auto;align-items:center;font:50px/1 var(--mathe);white-space:nowrap}.vz small{font:700 23px var(--text);color:var(--blau);margin-left:24px}.v2 .gag{border-collapse:separate;border-spacing:14px 12px;font-family:var(--mathe);text-align:center}.v2 .gag td{width:124px;height:112px;border-radius:16px;background:var(--flaeche);font-size:74px;font-weight:700;line-height:1;padding:0}.v2 .gag th{font-size:38px;font-weight:700;height:56px}.v2 .gag .wer{width:auto;background:none;font:700 21px/1.25 var(--text);text-align:right;padding-right:4px}.v2 .gag tr.o td:not(.wer){box-shadow:inset 0 -5px 0 var(--tinte)}.v2 #sc text{font-size:42px}.v2 #sc text.w{font-size:36px;stroke:none}</style>
   <div class="ton">
     <p data-tts="Den Sinus kennst du schon. Er ist Gegenkathete durch Hypotenuse.">Den Sinus kennst du schon. Er ist Gegenkathete durch Hypotenuse.</p>
     <p data-tts="Der Kosinus ist Ankathete durch Hypotenuse.">Der Kosinus ist Ankathete durch Hypotenuse.</p>
@@ -985,33 +1009,25 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 7: Taschenrechner -->
-<section class="seite" data-tab="Rechner">
+<section class="seite v2" data-v="rechner" data-tab="Rechner">
+  <div class="karo"></div>
   <div class="auge">Werte mit dem Taschenrechner</div>
   <h2>Rechnet dein Taschenrechner in Grad?</h2>
-  <div class="inhalt">
-    <div class="zwei" style="--rechts:300px;gap:60px;margin-top:4px">
-      <div style="display:grid;gap:18px;align-content:start">
-        <div class="aufgabenkarte" data-s="1" style="justify-self:start" data-blink="1@4080"><span class="schild">Test</span><span class="fo" style="--fs-formel:36px">sin 90° = 1</span></div>
-        <div class="reihe" style="gap:18px;align-items:stretch">
-          <div class="antwort" data-s="2" style="padding:14px 18px;font-size:22px"><svg><use href="#i-haken"/></svg><span><b>Es kommt 1 heraus.</b><br>Alles gut!<br>Er steht auf DEG.</span></div>
-          <div class="achtung" data-s="3" style="padding:14px 18px;font-size:22px"><svg><use href="#i-achtung"/></svg><span><b>Es kommt etwas anderes heraus.</b><br>Stell ihn auf DEG um.</span></div>
-        </div>
-        <div class="eq" style="--fs-eq:34px;--eq-abstand:.3em;justify-self:start">
-          <div class="er" data-s="4"><span class="l">sin 40°</span><span class="e">≈</span><span class="r">0,6428</span><span class="nb">auf 4 Stellen gerundet</span></div>
-        </div>
-      </div>
-      <svg class="rechner" viewBox="0 0 300 410" width="300" height="410" aria-label="Ein Taschenrechner. Im Display steht DEG.">
+  <div class="bu"><div class="test" data-z="1@1527" data-a="pop" style="left:32px;top:110px"><span class="schild">Test</span><span>sin 90° = 1</span></div>
+<div class="antwort" data-z="2@250" style="left:32px;top:226px;width:350px;box-sizing:border-box;padding:16px 20px;font-size:25px"><svg style="position:static"><use href="#i-haken"/></svg><span><b>Es kommt 1 heraus.</b><br>Alles gut!<br>Er steht auf DEG.</span></div>
+<div class="achtung" data-z="3@250" style="left:402px;top:226px;width:400px;box-sizing:border-box;padding:16px 20px;font-size:25px;min-height:136px"><svg style="position:static"><use href="#i-achtung"/></svg><span><b>Es kommt etwas<br>anderes heraus.</b><br>Stell ihn auf DEG um.</span></div>
+<div class="test" data-z="4@1952" style="left:32px;top:396px;border-color:var(--gruen)"><span>sin 40° ≈ <b class="ib" data-fl="4@4680:#e40">0,6428</b></span><small>auf 4 Stellen gerundet</small></div>
+<div style="left:870px;top:98px"><svg class="rechner" viewBox="0 0 300 410" width="300" height="410" aria-label="Ein Taschenrechner. Im Display steht DEG.">
         <rect x="0" y="0" width="300" height="410" rx="26" fill="#2C2F36"/>
         <rect x="20" y="22" width="260" height="112" rx="10" fill="#DCE6D6"/>
-        <g data-s="1"><g data-bis="3"><text class="deg" x="32" y="46" data-blink="2@5782">DEG</text></g></g><g data-s="4"><text class="deg" x="32" y="46">DEG</text></g>
-        <g data-s="3"><g data-bis="4"><text class="deg" x="32" y="46" style="fill:var(--rot)" data-blink="3@4080">RAD</text></g></g>
+        <g data-s="1"><g data-bis="3"><text class="deg" data-puls="2@5782" x="32" y="46">DEG</text></g></g><g data-s="4"><text class="deg" x="32" y="46">DEG</text></g>
+        <g data-s="3"><g data-bis="4"><text class="deg" x="32" y="46" style="fill:var(--rot)">RAD</text></g></g>
         <g data-bis="1"><text class="erg" x="266" y="120" text-anchor="end">0</text></g>
-        <g data-s="1"><g data-bis="4"><text class="anz" x="32" y="78">sin(90)</text></g></g>
-        <g data-s="2"><g data-bis="3"><text class="erg" x="266" y="120" text-anchor="end" data-blink="2@676">1</text></g></g>
-        <g data-s="3"><g data-bis="4"><text class="erg" x="266" y="120" text-anchor="end" data-blink="3@1101">0,8939966636</text></g></g>
-        <g data-s="4"><text class="anz" x="32" y="78">sin(40)</text><text class="erg" x="266" y="120" text-anchor="end">0,6427876097</text></g>
-        <g data-blink="1@3229,4@1952"><rect x="20" y="156" width="76" height="44" rx="9" fill="#1F5FAF"/><text x="58" y="185" text-anchor="middle">sin</text></g>
+        <g data-s="1"><g data-bis="4"><text class="anz" data-da="1@3729" x="32" y="78">sin(90)</text></g></g>
+        <g data-s="2"><g data-bis="3"><text class="erg" data-da="2@676" x="266" y="120" text-anchor="end">1</text></g></g>
+        <g data-s="3"><g data-bis="4"><text class="erg" x="266" y="120" text-anchor="end">0,8939966636</text></g></g>
+        <g data-s="4"><text class="anz" data-da="4@2352" x="32" y="78">sin(40)</text><text class="erg" id="e40" data-da="4@4080" x="266" y="120" text-anchor="end">0,6427876097</text></g>
+        <g data-puls="1@3229,4@1952"><rect x="20" y="156" width="76" height="44" rx="9" fill="#1F5FAF"/><text x="58" y="185" text-anchor="middle">sin</text></g>
         <g><rect x="112" y="156" width="76" height="44" rx="9" fill="#1F5FAF"/><text x="150" y="185" text-anchor="middle">cos</text></g>
         <g><rect x="204" y="156" width="76" height="44" rx="9" fill="#1F5FAF"/><text x="242" y="185" text-anchor="middle">tan</text></g>
         <g fill="#4A4E57">
@@ -1026,9 +1042,8 @@ sup.hoch { top: -1.02em; margin-left: 0; }
           <text x="58" y="334" text-anchor="middle">1</text><text x="150" y="334" text-anchor="middle">2</text><text x="242" y="334" text-anchor="middle">3</text>
           <text x="58" y="380" text-anchor="middle">0</text><text x="150" y="380" text-anchor="middle">,</text><text x="242" y="380" text-anchor="middle">=</text>
         </g>
-      </svg>
-    </div>
-  </div>
+      </svg></div></div>
+<style>.v2 .test{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid var(--rwb);border-radius:18px;padding:13px 26px;font:48px/1.15 var(--mathe);white-space:nowrap;box-shadow:0 0 22px rgba(31,95,175,.18)}.v2 .test small{font:700 21px var(--text);color:var(--blau)}.v2 .test .schild{font:700 19px var(--text);background:var(--tinte);color:#fff;border-radius:8px;padding:5px 11px}</style>
   <div class="ton">
     <p data-tts="Du musst nicht für jeden Winkel ein Dreieck zeichnen. Dein Taschenrechner kennt alle Werte. Er muss aber in Grad rechnen.">Du musst nicht für jeden Winkel ein Dreieck zeichnen. Dein Taschenrechner kennt alle Werte. Er muss aber in Grad rechnen.</p>
     <p data-tts="Dafür gibt es einen einfachen Test. Tippe Sinus von neunzig.">Dafür gibt es einen einfachen Test. Tippe sin(90).</p>
@@ -1038,8 +1053,7 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 8: Jetzt du -->
-<section class="seite" data-tab="Jetzt du">
+<section class="seite" data-tab="Jetzt du"><div class="karo"></div>
 <style>
   .ueb3 .tipp.ftipp { position: absolute; left: 10px; right: 10px; top: 66px; z-index: 3; margin: 0; font-size: 17px; padding: 8px 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
   .ueb3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 2px; }
@@ -1107,7 +1121,7 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 .ueb3 .zl.bruch { min-height: 88px; }</style>
   <div class="auge">Übung</div>
   <h2>Jetzt du!</h2>
-  <div class="inhalt">
+  <div class="inhalt" style="position:relative">
     <div class="ueb3">
       <div class="aufgabe">
         <div class="kopf"><span class="nr">1</span><span>Seiten benennen</span></div>
@@ -1159,8 +1173,7 @@ sup.hoch { top: -1.02em; margin-left: 0; }
   </div>
 </section>
 
-<!-- Seite 9: Merke -->
-<section class="seite" data-tab="Merke">
+<section class="seite" data-tab="Merke"><div class="karo"></div>
 <style>
   .rechtsauftrag{--auf:#0D6E8A;display:flex;flex-direction:column;align-items:stretch;gap:6px}
   .heftauftrag,.danach{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#EAF5F8;border:3px solid var(--auf);border-radius:var(--r2);padding:14px 12px 16px;font-size:21px;line-height:1.3;font-weight:700;color:var(--tinte)}
@@ -1173,7 +1186,7 @@ sup.hoch { top: -1.02em; margin-left: 0; }
 </style>
   <div class="auge">Zusammenfassung</div>
   <h2>Das Wichtigste</h2>
-  <div class="inhalt">
+  <div class="inhalt" style="position:relative">
     <div class="zwei" style="--rechts:236px;gap:30px;margin-top:6px">
       <div class="merke">
         <div style="display:grid;grid-template-columns:440px 1fr;gap:30px;align-items:center;min-height:330px">
