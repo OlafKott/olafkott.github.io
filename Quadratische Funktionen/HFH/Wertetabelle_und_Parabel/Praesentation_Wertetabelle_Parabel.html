@@ -1245,20 +1245,20 @@ document.body.dataset.tr = TR.m || 'cw';
     var sp = [].slice.call(W.querySelectorAll('.ktab .kz')).slice(1), zellen = sp.map(function(c){ return c.lastElementChild; }), kopf = sp.map(function(c){ return c.firstElementChild; });
     function boegen(w, kl){ var N = 5 / w + 1, c = (B - L) / N, s = ''; for (var i = 0; i < N - 1; i++) { var a = L + c * (i + .5), b = a + c, k = (a + b) / 2;
       s += '<g style="--k:' + i + '"><path pathLength="1" d="M' + (a + 2) + ' 41Q' + k + ' 9 ' + (b - 4) + ' 39"/><path class="sp" d="M' + (b - 1) + ' 42l-10 -4l6.5 -6z"/><text x="' + k + '" y="17" text-anchor="middle">+' + Z(w) + '</text></g>'; } return '<g class="' + kl + '">' + s + '</g>'; }
-    q('.kspr').innerHTML = '<svg viewBox="0 0 ' + B + ' 43" width="' + B + '" height="43">' + (zwei ? boegen(1, 'bo alt') + boegen(.5, 'bo neu') : boegen(1, 'bo neu')) + '</svg>';
+    q('.kspr').innerHTML = '<svg viewBox="0 0 ' + B + ' 43" preserveAspectRatio="none">' + (zwei ? boegen(1, 'bo alt') + boegen(.5, 'bo neu') : boegen(1, 'bo neu')) + '</svg>';
     /* Schaubild */
     var U = 36, X = function(x){ return 24 + (x + 3) * U; }, Y = function(y){ return 26 + (4 - y) * U; }, s = '';
     for (var a = -3; a <= 4; a++) s += '<path class="gi" d="M' + X(a) + ' ' + Y(4) + 'V' + Y(-3) + '"/>' + (a ? '<text class="zz" x="' + X(a) + '" y="' + (Y(0) + 16) + '" text-anchor="middle">' + Z(a) + '</text>' : '');
     for (a = -3; a <= 4; a++) s += '<path class="gi" d="M' + X(-3) + ' ' + Y(a) + 'H' + X(4) + '"/>' + (a ? '<text class="zz" x="' + (X(0) - 8) + '" y="' + (Y(a) + 5) + '" text-anchor="end">' + Z(a) + '</text>' : '');
     s += '<path class="ax" d="M' + X(-3) + ' ' + Y(0) + 'H' + (X(4) + 14) + 'M' + X(0) + ' ' + Y(-3) + 'V8"/><path d="M' + (X(4) + 21) + ' ' + Y(0) + 'l-11 -5v10zM' + X(0) + ' 1l-5 11h10z" fill="#1B1C20"/><text class="an" x="' + (X(4) + 11) + '" y="' + (Y(0) - 9) + '">x</text><text class="an" x="' + (X(0) + 10) + '" y="13">y</text>';
     var d = ''; for (var i = 0; i <= 120; i++) { var x = -2 + 5 * i / 120; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1); }
-    s += '<path class="kk" pathLength="1" d="' + d + '"/>' + xs.map(function(x){ return '<path class="hl" d="M' + X(x) + ' ' + Y(0) + 'V' + Y(f(x)) + 'H' + X(0) + '"/>'; }).join('') + xs.map(function(x, i){ return '<circle class="kp' + KL(i) + '" cx="' + X(x) + '" cy="' + Y(f(x)) + '" r="6.5"/>'; }).join('')
-      + '<g class="frage"><circle cx="' + X(.5) + '" cy="' + Y(-2.12) + '" r="25"/><text x="' + (X(.5) + 38) + '" y="' + (Y(-2.12) + 14) + '" text-anchor="middle">?</text></g>' + (zwei ? '<g class="tief"><circle cx="' + X(.5) + '" cy="' + Y(-2.25) + '" r="13"/></g>' : '');
-    q('.kbild').innerHTML = '<svg viewBox="0 0 304 284" width="304" height="284">' + s + '</svg>';
-    var pk = W.querySelectorAll('.kp'), hl = W.querySelectorAll('.hl'), kurve = q('.kk'), tief = q('.tief'), frage = q('.frage'), infos = W.querySelectorAll('.kinfo');
+    s += '<path class="kk" pathLength="1" d="' + d + '"/>' + xs.map(function(x){ return '<g class="hlg"><path class="hl hx" d="M' + X(0) + ' ' + Y(0) + 'H' + X(x) + '"/><path class="hl hy" d="M' + X(x) + ' ' + Y(0) + 'V' + Y(f(x)) + '"/></g>'; }).join('') + xs.map(function(x, i){ return '<circle class="kp' + KL(i) + '" cx="' + X(x) + '" cy="' + Y(f(x)) + '" r="6.5"/>'; }).join('')
+      + '<g class="frage"><circle cx="' + X(.5) + '" cy="' + Y(-2.12) + '" r="25"/><text x="' + (X(.5) + 38) + '" y="' + (Y(-2.12) + 14) + '" text-anchor="middle">?</text></g>' + (zwei ? '<g class="tief"><circle cx="' + X(.5) + '" cy="' + Y(-2.25) + '" r="10"/><circle class="ring" cx="' + X(.5) + '" cy="' + Y(-2.25) + '" r="10"/><text x="' + X(.2) + '" y="' + (Y(-2.25) + 23) + '" text-anchor="start"><tspan font-style="italic">S</tspan>(0,5 | −2,25)</text></g>' : '') + '<circle class="kfu" r="5"/>';
+    q('.kbild').innerHTML = '<svg viewBox="0 0 304 284" width="546" height="510">' + s + '</svg>'; q('.kbild svg').style.transformOrigin = '0 0'; q('.kbild svg').style.setProperty('--nah', 'translate(' + (273 - 2.1*X(.5)*546/304).toFixed(1) + 'px,' + (285 - 2.1*Y(-2.1)*510/284).toFixed(1) + 'px) scale(2.1)');
+    var pk = W.querySelectorAll('.kp'), hl = W.querySelectorAll('.hlg'), kurve = q('.kk'), tief = q('.tief'), frage = q('.frage'), infos = W.querySelectorAll('.kinfo');
 
     function baue(){
-      m = TR.m || 'cw'; q('.kgeraet').innerHTML = ''; q('.kgeraet').appendChild(document.getElementById('t-' + m).content.cloneNode(true)); W.dataset.m = m;
+      m = TR.m || 'cw'; q('.kgeraet').innerHTML = ''; q('.kgeraet').appendChild(document.getElementById('t-' + m).content.cloneNode(true)); W.dataset.m = m; q('.klupe>div').className = m === 'cw' ? 'rcw' : 'rdx';
       PH = (zwei ? P2 : P1)[m].concat(ENDE, [{ c:'Verbinde die Punkte rund. Nimm kein Lineal!', kurve:true }], zwei ? [{ c:'Jetzt gibt es dort einen Punkt. Du kannst den Scheitelpunkt genau ablesen.', tief:true, info:1 }]
         : [{ c:'Wo ist der Scheitelpunkt? Du kannst ihn hier nicht genau ablesen.', frage:true, info:1 }, { c:'Du kannst aber die Schritte ändern. Das zeige ich dir im nächsten Video.', info:2 }]);
       E = []; PH.forEach(function(p, pi){ p.i = E.length; var lang = p.c.replace(/<[^>]*>/g, '').length + (p.n ? p.n.length : 0);
@@ -1273,16 +1273,16 @@ document.body.dataset.tr = TR.m || 'cw';
     /* Zustand bis Ereignis n (gedrueckt: ist die aktuelle Taste schon unten?) */
     function male(gedrueckt){
       var R = RECHNER[m], S = anfang(), e = E[n], ph = PH[e.p], an = {}, zz = {}, pp = {}, g = false, inf = 0;
-      for (var i = 0; i <= n; i++) { var y = E[i], fertig = i < n || gedrueckt; if (y.t === 'k' && fertig) R.step(S, y.k); if (y.t === 'z' && fertig) zz[y.i] = 1; if (y.t === 'p') pp[y.i] = 1; if (y.t === 'g') g = true; if (PH[y.p].info) inf = Math.max(inf, y.t === 'i' || y.t === 'e' ? PH[y.p].info : 0);
+      for (var i = 0; i <= n; i++) { var y = E[i], fertig = i < n || gedrueckt; if (y.t === 'k' && fertig) R.step(S, y.k); if (y.t === 'z' && fertig) zz[y.i] = 1; if (y.t === 'p' && fertig) pp[y.i] = 1; if (y.t === 'g') g = true; if (PH[y.p].info) inf = Math.max(inf, y.t === 'i' || y.t === 'e' ? PH[y.p].info : 0);
         if (y.t === 'k' && PH[y.p].k && y.j === PH[y.p].k.length - 1 && fertig && PH[y.p].an) PH[y.p].an.split('').forEach(function(c){ an[c] = 1; }); }
-      q('.scr').innerHTML = R.draw(S, []);
+      W.querySelectorAll('.scr').forEach(function(c){ c.innerHTML = R.draw(S, []); }); szene(e, ph, gedrueckt);
       W.querySelectorAll('.k.hit,.k.good').forEach(function(b){ b.classList.remove('hit', 'good'); });
       var taste = e.t === 'k' ? e.k : ''; if (taste) { var b = q('.kgeraet [data-k="' + (window.CSS && CSS.escape ? CSS.escape(taste) : taste) + '"]'); if (b) b.classList.add(gedrueckt ? 'good' : 'hit'); }
       var w = !!an.w; W.classList.toggle('klein', zwei && w);
-      sp.forEach(function(c, i){ var x = xs[i], da = zwei ? alt(i) || w : i === 0 ? an.s : i === xs.length - 1 ? an.e : w; c.classList.toggle('xda', !!da); c.classList.toggle('zu', zwei && !alt(i) && !w); var jetzt = (e.t === 'z' || e.t === 'p') && e.i === i; c.classList.toggle('jetzt', jetzt); c.classList.toggle('fda', !!zz[i] || alt(i));
-        pk[i].classList.toggle('da', !!pp[i] || alt(i)); hl[i].classList.toggle('da', e.t === 'p' && e.i === i); });
+      sp.forEach(function(c, i){ var x = xs[i], da = zwei ? alt(i) || w : i === 0 ? an.s : i === xs.length - 1 ? an.e : w; c.classList.toggle('xda', !!da); c.classList.toggle('zu', zwei && !alt(i) && !w); var jetzt = (e.t === 'z' || e.t === 'p') && e.i === i || !!ph.tief && xs[i] === .5; c.classList.toggle('jetzt', jetzt); c.classList.toggle('fda', !!zz[i] || alt(i));
+        pk[i].classList.toggle('da', !!pp[i] || alt(i)); [].forEach.call(hl[i].children, function(h){ h.classList.toggle('da', e.t === 'p' && e.i === i); }); });
       W.querySelectorAll('.bo').forEach(function(b){ b.classList.toggle('da', b.classList.contains('alt') ? !w : w); });
-      if (zwei && !w) g = true; if (g !== zustand.g) { kurve.classList.toggle('da', g); zustand.g = g; }
+      if (zwei && !w) g = true; if (g !== zustand.g) { kurve.classList.toggle('da', g); zustand.g = g; if (g && laeuft && e.t === 'g') funke(); }
       frage.classList.toggle('da', zwei ? !w : !!ph.frage && e.t === 'i' || inf > 0); if (tief) tief.classList.toggle('da', inf > 0);
       infos.forEach(function(c, i){ c.classList.toggle('da', i < inf); });
       W.querySelectorAll('.kwert').forEach(function(c){ var k = c.dataset.w, wert = zwei && k === 'w' && !w ? '1' : c.dataset.v; c.lastElementChild.textContent = wert; c.classList.toggle('da', zwei || !!an[k]); c.classList.toggle('wechsel', zwei && k === 'w' && w); });
@@ -1293,14 +1293,28 @@ document.body.dataset.tr = TR.m || 'cw';
         UT.querySelectorAll('.ktaste').forEach(function(c, i){ var done = e.t === 'k' && (i < e.j || i === e.j && gedrueckt); c.classList.toggle('done', done); c.classList.toggle('now', e.t === 'k' && i === e.j && !gedrueckt); });
         FP.innerHTML = e.t === 'e' ? '<svg><use href="#i-play"/></svg><span>Noch einmal</span>' : laeuft ? '<svg><use href="#i-pause"/></svg><span>Pause</span>' : '<svg><use href="#i-play"/></svg><span>' + (begonnen ? 'Weiter abspielen' : 'Abspielen') + '</span>'; uhrzeit(); }
     }
+    /* Version 2: Welche Szene ist zu sehen? anfang = Funktion groß, tipp = Taschenrechner und Lupe, graph = Graph groß */
+    function szene(e, ph, unten){
+      var g = ph.punkte || ph.kurve || ph.info || zwei && e.p === 0, a = !zwei && e.p === 0;
+      W.classList.toggle('sz-graph', !!g); W.classList.toggle('sz-anfang', a); W.classList.toggle('mehr', zwei);
+      W.classList.toggle('nah', ph.info === 1 && e.t !== 'e');
+      var T = q('.ktgross'), s = e.t === 'k' ? e.k : ''; if (zustand.taste !== n) { zustand.taste = n; var l = s && ((m === 'cw' ? CW : DX)[s] || s);
+        T.innerHTML = s ? '<span class="ktaste da t-' + (s === 'shift' ? 'shift' : m === 'x' && /^([0-9,+-]|exe)$/.test(s) ? 'weiss' : 'dunkel') + (l.replace(/<[^>]*>/g, '').length > 3 ? ' lang' : '') + '">' + l + '</span>' : ''; }
+      if (T.firstChild) T.firstChild.classList.toggle('unten2', !!unten); }
+    function funke(){ if (RUHIG) return; var c = q('.kfu'), L = kurve.getTotalLength(), t0 = performance.now(); (function f(j){ var v = Math.max(0, Math.min(1, (j - t0)/2400)), p = kurve.getPointAtLength(L*v); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.style.opacity = v < 1 && zustand.g ? 1 : 0; if (v < 1 && zustand.g) requestAnimationFrame(f); })(t0); }
+    function flug(txt, von, nach, ms){ if (RUHIG || !von || !nach) return; var R = W.getBoundingClientRect(), z = R.width / W.offsetWidth, r1 = von.getBoundingClientRect(), r2 = nach.getBoundingClientRect(), k = document.createElement('span'); if (!r1.width || !R.width) return;
+      k.className = 'kflug'; k.innerHTML = txt; W.appendChild(k); var b = k.offsetWidth/2, h = k.offsetHeight/2; k.style.left = (r1.left + r1.width/2 - R.left)/z - b + 'px'; k.style.top = (r1.top + r1.height/2 - R.top)/z - h + 'px';
+      var dx = (r2.left + r2.width/2 - r1.left - r1.width/2)/z, dy = (r2.top + r2.height/2 - r1.top - r1.height/2)/z;
+      k.animate([{ transform:'scale(.6)', opacity:.3 }, { transform:'scale(1.15)', opacity:1, offset:.22 }, { transform:'translate(' + dx*.6 + 'px,' + (dy*.6 - 26) + 'px) scale(1.1)', offset:.65 }, { transform:'translate(' + dx + 'px,' + dy + 'px) scale(.8)', opacity:1 }], { duration:ms*tempo, easing:'ease-in-out', fill:'forwards' }); setTimeout(function(){ k.remove(); }, ms*tempo + 20); }
+    /* Fertig getippt: Der Wert fliegt aus der Lupe in sein Feld */
+    function fertigGetippt(e){ var p = PH[e.p]; if (e.t !== 'k' || !p.k || e.j !== p.k.length - 1 || !p.an || RUHIG) return; p.an.split('').forEach(function(c){ if (c === 'f') { var F = q('.kfkt'); F.classList.remove('treff'); void F.offsetWidth; F.classList.add('treff'); return; } var w = q('.kwert[data-w="' + c + '"]'); if (p.an.length > 1) return; flug(w.dataset.v, q('.klupe'), w.lastElementChild, 560/tempo); }); }
     /* Wert fliegt vom Display in die Tabelle */
-    function flieg(i){ var von = q('.scr .unten'), nach = zellen[i]; if (RUHIG || alt(i) || !von) return; var R = W.getBoundingClientRect(), z = R.width / W.offsetWidth, r1 = von.getBoundingClientRect(), r2 = nach.getBoundingClientRect(), k = document.createElement('span');
-      k.className = 'kflug'; k.textContent = Z(f(xs[i])); k.style.left = (r1.right - R.left) / z - 46 + 'px'; k.style.top = (r1.top - R.top) / z - 6 + 'px'; W.appendChild(k); void k.offsetWidth;
-      k.style.transitionDuration = 620 * tempo + 'ms'; k.style.transform = 'translate(' + ((r2.left + r2.width / 2 - R.left) / z - k.offsetWidth / 2 - parseFloat(k.style.left)) + 'px,' + ((r2.top + r2.height / 2 - R.top) / z - k.offsetHeight / 2 - parseFloat(k.style.top)) + 'px)'; setTimeout(function(){ k.remove(); }, 640 * tempo); }
-    function schwelle(e){ return e.t === 'k' ? .42 : e.t === 'z' ? .66 : 2; }
+    function flieg(i){ if (!alt(i)) flug(Z(f(xs[i])), q('.klupe .unten'), zellen[i], 620); }
+    function fliegPunkt(i){ flug('(' + Z(xs[i]) + ' | ' + Z(f(xs[i])) + ')', sp[i], pk[i], 510); }
+    function schwelle(e){ return e.t === 'k' ? .42 : e.t === 'z' ? .66 : e.t === 'p' ? .55 : 2; }
     function tick(jetzt){ if (!laeuft) return; var dt = Math.min(200, jetzt - letzte); letzte = jetzt; var e = E[n], v = t; t += dt / tempo / e.d; var w = schwelle(e);
-      if (v < w && t >= w) male(true);
-      if (t >= 1) { n++; t = 0; if (E[n].t === 'e') laeuft = false; male(false); if (E[n].t === 'z') flieg(E[n].i); } else uhrzeit();
+      if (v < w && t >= w) { male(true); fertigGetippt(e); }
+      if (t >= 1) { n++; t = 0; if (E[n].t === 'e') laeuft = false; male(false); if (E[n].t === 'z') flieg(E[n].i); if (E[n].t === 'p') { var pn = n; setTimeout(function(){ if (laeuft && n === pn) fliegPunkt(E[n].i); }, 10); } } else uhrzeit();
       if (laeuft) uhr = requestAnimationFrame(tick); }
     function los(){ if (E[n].t === 'e') { n = 0; t = 0; zustand = {}; } begonnen = laeuft = true; letzte = performance.now(); cancelAnimationFrame(uhr); male(t > schwelle(E[n])); uhr = requestAnimationFrame(tick); }
     function halt(){ laeuft = false; cancelAnimationFrame(uhr); if (E.length) male(t > schwelle(E[n])); }
@@ -1333,6 +1347,48 @@ document.body.dataset.tr = TR.m || 'cw';
 </section>
 
 <section class="seite" data-tab="Taschenrechner">
+<div class="karo"></div><style>
+/* Version 2: große Bühne, Kamera wechselt zwischen Taschenrechner, Tabelle und Graph */
+.karo{position:absolute;inset:0;border-radius:var(--r3);pointer-events:none;background:linear-gradient(90deg,rgba(200,0,70,.07) 1.5px,transparent 1.5px) 0 0/44px 44px,linear-gradient(rgba(200,0,70,.07) 1.5px,transparent 1.5px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%);mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%)}
+.seite>.auge,.seite>h2,.seite>.inhalt,.seite>.aufgaben{position:relative}
+.kinobild{display:block;padding:0;overflow:hidden;border-radius:var(--r3)}
+.kinobild>*{position:absolute}
+.kgeraet{left:26px;top:14px;width:248px;height:510px;transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .5s} .kgeraet .calc{box-shadow:0 14px 34px -10px rgba(24,24,32,.5)}
+.krechts{left:306px;top:14px;width:908px;height:510px;display:block;transition:left .9s cubic-bezier(.45,0,.2,1),width .9s cubic-bezier(.45,0,.2,1)} .krechts>*{position:absolute}
+.kfkt{left:0;top:0;height:58px;padding:0 24px;display:flex;align-items:center;font-size:36px;line-height:1;background:#fff;border:3px solid var(--rwb);border-radius:16px;box-shadow:0 0 24px rgba(200,0,70,.24);transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.sz-anfang .kfkt{transform:translate(150px,150px) scale(1.7)}
+.sz-anfang :is(.kwerte,.ktabelle,.klupe,.ktgross){opacity:0!important}
+.kwerte,.ktabelle,.klupe{transition:opacity .45s}
+.kwerte{right:0;top:7px;margin:0;grid-template-columns:repeat(3,178px);gap:10px} .kwert{height:46px;line-height:46px;background:#fff;box-shadow:inset 0 0 0 2px var(--linie);transition:background .3s .45s,box-shadow .3s .45s} .kwert b{font-size:30px;transition:opacity .25s .5s} .kwert.da{box-shadow:inset 0 0 0 2.5px var(--w)} .kwert.wechsel{box-shadow:0 0 0 4px var(--orange),0 0 22px rgba(194,87,0,.4)}
+.ktabelle{left:0;right:0;top:62px} .kspr svg{width:100%;height:43px}
+.ktab{width:100%;font-size:28px;line-height:40px;background:#fff;border-radius:10px;overflow:hidden} .kz span{height:42px} .kz.jetzt span{background:#FFE98A!important;box-shadow:inset 0 0 0 2px #FFC400}
+.klupe{left:7px;top:210px;width:560px;height:236px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 7px #26262B,0 18px 36px -12px rgba(0,0,0,.55)} .klupe>div{position:absolute;left:0;top:0;padding:0} .klupe .scr{transform:scale(2);transform-origin:0 0;margin:0!important;border-radius:0!important}
+.ktgross{left:596px;width:312px;top:210px;height:236px;display:flex;align-items:center;justify-content:center} .ktgross .ktaste{min-width:112px;height:112px;border-radius:26px;font-size:54px;padding:0 24px;box-shadow:0 10px 0 -1px rgba(0,0,0,.42),0 20px 30px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s} .ktgross .ktaste.lang{font-size:38px} .ktgross .ktaste.unten2{transform:translateY(9px);box-shadow:0 1px 0 rgba(0,0,0,.42),0 0 0 7px #F2B705,0 0 34px rgba(242,183,5,.8)}
+.ktgross .ktaste.da{animation:ktpop .32s cubic-bezier(.2,1.6,.4,1)} @keyframes ktpop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.kbild{left:26px;top:14px;width:546px;height:510px;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 2px var(--grau3),0 12px 30px -14px rgba(24,24,32,.35);overflow:hidden;opacity:0;transform:translateX(70px) scale(.72);transform-origin:20% 100%;transition:opacity .5s,transform .9s cubic-bezier(.45,0,.2,1)}
+.kbild svg{width:546px;height:510px;overflow:hidden;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.kbild .gi{stroke-width:.9} .kbild .ax{stroke-width:1.6} .kbild .zz{font-size:11.5px} .kbild .an{font-size:15px}
+.kp{fill:#fff;stroke:var(--gruen);stroke-width:3.4;filter:drop-shadow(0 0 4px var(--gruen))} .kp.neu{fill:#fff;stroke:var(--orange);filter:drop-shadow(0 0 4px var(--orange))}
+.hl{stroke-width:2.6;stroke-dasharray:5 4} .hl.hx{stroke:var(--blau);stroke-width:4;stroke-dasharray:none} .hl.hy{stroke:var(--gruen)}
+.kk{stroke-width:3.8;filter:drop-shadow(0 0 4px rgba(200,0,70,.55))} .kk.da{transition:stroke-dashoffset 2.4s linear}
+.kfu{fill:#fff;stroke:#FFC400;stroke-width:3;filter:drop-shadow(0 0 5px #FFB000);opacity:0}
+.frage circle,.tief circle{stroke-width:2.6} .frage text{font-size:26px} .tief text{font:700 12px var(--mathe);fill:var(--lila);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tief circle.ring{transform-box:fill-box;transform-origin:center;animation:kring 1.8s ease-out infinite} @keyframes kring{0%{transform:scale(.7);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.sz-graph .kgeraet{transform:translateX(-330px)} .sz-graph .klupe,.sz-graph .ktgross{opacity:0;visibility:hidden}
+.sz-graph .kbild{opacity:1;transform:none} .sz-graph .krechts{left:600px;width:614px}
+.sz-graph .kwerte{right:auto;left:0;top:70px;grid-template-columns:repeat(3,198px)} .sz-graph .ktabelle{top:124px} .sz-graph .ktab .kz0{flex-basis:62px} .sz-graph .ktab{font-size:27px} .sz-graph .bo text{font-size:23px}
+.mehr.sz-graph .ktab{font-size:18.5px} .mehr.sz-graph .bo text{font-size:25px} .ktab .kz0{transition:flex-basis .9s}
+.nah .kbild svg{transform:var(--nah)}
+.kinfos{left:0;right:0;top:262px;gap:8px} .kinfo{background:#fff;box-shadow:0 4px 16px rgba(24,24,32,.14);font-size:22px;line-height:1.28;padding:7px 20px 8px} .kinobild:not(.sz-graph) .kinfo{visibility:hidden}
+.kknoepfe{left:0;bottom:0}
+.kgross{right:120px;bottom:96px;z-index:8}
+.kflug{font-size:34px;border-radius:12px;padding:3px 15px;z-index:7;white-space:nowrap}
+@keyframes ktreff{0%{transform:none}45%{transform:scale(1.07)}100%{transform:none}} .treff{animation:ktreff .5s .5s ease}
+.trwahl .trbild>div{animation:trrein .7s cubic-bezier(.2,1.3,.4,1) both} .trwahl button+button .trbild>div{animation-delay:.15s} @keyframes trrein{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+#waPlot .kurve{filter:drop-shadow(0 0 6px rgba(200,0,70,.5))} #waPlot .punkt{filter:drop-shadow(0 0 5px var(--gruen))}
+@media (prefers-reduced-motion:reduce){.kinobild *,.kbild svg{transition:none!important;animation:none!important}}
+</style>
+
   <div class="auge">Auswahl</div>
   <h2>Welchen Taschenrechner hast du?</h2>
   <div class="inhalt"><div class="trwahl" id="trwahl" data-hinweis="Wähle zuerst deinen Taschenrechner.">
@@ -1352,16 +1408,14 @@ document.body.dataset.tr = TR.m || 'cw';
 
 <section class="seite film" data-tab="Taschenrechner" data-teil="2" data-kino>
   <div class="kinobild" id="kino1">
-    <div class="kgeraet"></div>
+    <div class="karo"></div><div class="kbild"></div><div class="kgeraet"></div>
     <div class="krechts">
       <div class="kfkt"><span class="m"><i>f</i>(<i>x</i>) = <i>x</i>² − <i>x</i> − 2</span></div>
       <div class="kwerte"><div class="kwert w-s" data-w="s" data-v="−2"><span>Start</span><b></b></div><div class="kwert w-e" data-w="e" data-v="3"><span>Ende</span><b></b></div><div class="kwert w-w" data-w="w" data-v="1"><span>Schritt</span><b></b></div></div>
       <div class="ktabelle"><div class="kspr"></div><div class="ktab"></div></div>
-      <div class="kunten"><div class="kbild"></div>
-        <div class="kseite">
+      <div class="klupe"><div><div class="scr"></div></div></div><div class="ktgross"></div>
           <div class="kinfos"><div class="kinfo" style="--w:var(--lila)"><b>Scheitelpunkt</b><p>Er liegt zwischen <span class="m"><i>x</i> = 0</span> und <span class="m"><i>x</i> = 1</span>.<br>Genau ablesen geht hier nicht.</p></div><div class="kinfo" style="--w:var(--orange)"><b>Kleinere Schritte</b><p>Dann bekommst du mehr Punkte.</p></div></div>
           <div class="kknoepfe"><button type="button" class="kklein kneu">Von vorn</button><div class="kwahl"><span>Tempo</span><div class="kschalter ktempo"><button type="button" data-t="1.5" class="an" aria-pressed="true">langsam</button><button type="button" data-t="1" aria-pressed="false">normal</button></div></div></div>
-        </div></div>
     </div>
     <button type="button" class="kgross"><svg><use href="#i-play"/></svg><span>Video starten</span></button></div>
 <script>window.addEventListener('load',function(){ KINO('kino1',false); });</script>
@@ -1372,16 +1426,14 @@ document.body.dataset.tr = TR.m || 'cw';
 
 <section class="seite film" data-tab="Schritte ändern" data-kino>
   <div class="kinobild" id="kino2">
-    <div class="kgeraet"></div>
+    <div class="karo"></div><div class="kbild"></div><div class="kgeraet"></div>
     <div class="krechts">
       <div class="kfkt"><span class="m"><i>f</i>(<i>x</i>) = <i>x</i>² − <i>x</i> − 2</span></div>
       <div class="kwerte"><div class="kwert w-s" data-w="s" data-v="−2"><span>Start</span><b></b></div><div class="kwert w-e" data-w="e" data-v="3"><span>Ende</span><b></b></div><div class="kwert w-w" data-w="w" data-v="0,5"><span>Schritt</span><b></b></div></div>
       <div class="ktabelle"><div class="kspr"></div><div class="ktab"></div></div>
-      <div class="kunten"><div class="kbild"></div>
-        <div class="kseite">
+      <div class="klupe"><div><div class="scr"></div></div></div><div class="ktgross"></div>
           <div class="kinfos"><div class="kinfo gross" style="--w:var(--lila)"><b>Scheitelpunkt</b><p><span class="m"><i>S</i>(0,5 | −2,25)</span></p></div></div>
           <div class="kknoepfe"><button type="button" class="kklein kneu">Von vorn</button><div class="kwahl"><span>Tempo</span><div class="kschalter ktempo"><button type="button" data-t="1.5" class="an" aria-pressed="true">langsam</button><button type="button" data-t="1" aria-pressed="false">normal</button></div></div></div>
-        </div></div>
     </div>
     <button type="button" class="kgross"><svg><use href="#i-play"/></svg><span>Video starten</span></button></div>
 <script>window.addEventListener('load',function(){ KINO('kino2',true); });</script>
@@ -1391,6 +1443,7 @@ document.body.dataset.tr = TR.m || 'cw';
 </section>
 
 <section class="seite" data-tab="Jetzt du">
+<div class="karo"></div>
 <style>
 .stapel.aufgaben{display:grid;flex:1;align-items:start;justify-items:stretch}
 .aufgaben h2{display:flex;justify-content:flex-start;gap:.25em;align-items:baseline} .aufgaben .von{margin-left:auto;font-size:17px;font-weight:700;letter-spacing:0;color:var(--grau1);background:var(--flaeche);border-radius:10px;padding:5px 14px}
@@ -1462,6 +1515,7 @@ document.body.dataset.tr = TR.m || 'cw';
 </section>
 
 <section class="seite" data-tab="Jetzt du" data-teil="2">
+<div class="karo"></div>
   <div class="inhalt mitte-v"><div class="los">
     <svg class="blatt"><use href="#i-blatt"/></svg>
     <div><h2>Super gemacht!</h2><p>Nimm jetzt dein <b>Arbeitsblatt</b>.<br>Beginne mit <b>Aufgabe 1</b>.</p></div>
