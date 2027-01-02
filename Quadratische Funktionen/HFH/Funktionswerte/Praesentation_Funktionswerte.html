@@ -595,6 +595,56 @@ sup.hoch { top: -1.02em; margin-left: 0; }
     <div class="tafel" id="tafel">
 <section class="seite start" data-tab="Start">
 <style>
+/* Version 2: Bühne im Stil der Referenzvideos */
+.karo{position:absolute!important;inset:0;z-index:0;border-radius:var(--r3);pointer-events:none;background:linear-gradient(90deg,rgba(200,0,70,.07) 1.5px,transparent 1.5px) 0 0/44px 44px,linear-gradient(rgba(200,0,70,.07) 1.5px,transparent 1.5px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%);mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 88%)}
+.seite.v2>:is(.auge,h2,.inhalt,.jdu){position:relative;z-index:1}
+.seite.v2 .fk1{background:#fff;border:3px solid var(--rwb);border-radius:18px;box-shadow:0 0 26px rgba(200,0,70,.24)}
+/* Kurve, Linien und Punkte leuchten */
+.v2 .fwbild .kv{stroke-width:5.5;filter:drop-shadow(0 0 7px rgba(200,0,70,.5))}
+.v2 .fwbild .gi{stroke:rgba(24,24,32,.1)}
+.v2 .fp path{stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(232,119,0,.5))}
+.v2 .fp .ds{stroke-width:3.6;stroke-linecap:butt;filter:none}
+.v2 .fp .fk{fill:#fff;stroke:var(--gruen);stroke-width:5;filter:drop-shadow(0 0 7px var(--gruen))}
+.v2 .fk2{fill:#fff;stroke:#FFC400;stroke-width:4;filter:drop-shadow(0 0 8px #FFB000)}
+.v2 .ring{fill:none;stroke:var(--gruen);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:v2ri .9s ease-out 2 forwards;pointer-events:none}
+@keyframes v2ri{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes v2pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}
+@keyframes v2popy{0%{transform:scale(.6)}60%{transform:scale(1.22)}100%{transform:none}}
+/* Auswahl Taschenrechner */
+.v2 .trwahl button{box-shadow:0 0 0 3px var(--grau3),0 10px 28px -10px rgba(24,24,32,.3)}
+.v2 .trwahl button:hover{box-shadow:0 0 0 4px var(--rwb),0 0 34px rgba(200,0,70,.34)}
+.v2 .trwahl button.an{box-shadow:0 0 0 5px var(--gruen),0 0 34px rgba(23,128,63,.4)}
+.v2.an .trwahl button{animation:v2pop .6s ease-out both}.v2.an .trwahl button+button{animation-delay:.25s}
+/* Film */
+.v2 .kkopf{display:grid;grid-template-columns:486px minmax(0,1fr);gap:34px;height:60px}
+.v2 .kkopf .kfkt{display:flex;align-items:center;justify-content:center;padding:0;font-size:36px;line-height:1}
+.v2.film .kunten{margin-top:5px}
+.v2 .kbild{overflow:hidden;border-radius:14px}
+.v2 .fwbild{transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.kpille{justify-self:start;align-self:center;display:flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:16px;color:#fff;background:var(--orange);font:700 34px/1 var(--mathe);white-space:nowrap;box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 28px rgba(232,119,0,.5);visibility:hidden}
+.kpille.da{visibility:visible;animation:v2pop .48s ease-out}
+.kpille.gut{background:var(--gruen);box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 30px rgba(23,128,63,.6);animation:v2popy .48s ease-out}
+.kpille .fr{font-size:.62em}.kpille u{text-decoration:none}
+.v2 .kreihe{padding-top:16px}
+.v2 .kreihe .kwert{background:#fff;border:2.5px solid var(--grau3);border-radius:16px;height:64px;transition:opacity .4s,background .3s,border-color .3s,box-shadow .3s}
+.v2 .kreihe .kwert.da{background:var(--gruen-h);border-color:var(--gruen)}
+.v2 .kreihe .kwert.jetzt{border-color:var(--orange);box-shadow:0 0 20px rgba(232,119,0,.38)}
+.v2 .kreihe .kwert.da.jetzt{border-color:var(--gruen);box-shadow:0 0 22px rgba(23,128,63,.4)}
+.v2 .kreihe .kwert.da.jetzt b{animation:v2popy .48s ease-out}
+.v2.film .fx.a1{transition-delay:.75s}
+.v2 .fl.voll b{box-shadow:0 0 14px rgba(23,128,63,.45)}
+.v2 .bezel{transition:box-shadow .3s}.v2 .leucht .bezel{box-shadow:0 0 0 5px #FFC400,0 0 32px rgba(255,180,0,.85)}
+.v2 .kflug,.xflug{font-size:36px}
+.v2 .kflug{transition:none;box-shadow:0 0 22px rgba(255,180,0,.8)}
+.xflug{position:absolute;z-index:6;left:0;top:0;font:700 30px/1 var(--mathe);color:var(--orange);pointer-events:none;text-shadow:0 0 12px #fff,0 0 12px #fff}.xflug .fr{font-size:.72em}
+/* Jetzt du */
+.v2 .jdu .fo{display:inline-block;padding:7px 24px 9px}
+.v2 #waPlot .fl.voll b{animation:v2popy .48s ease-out}
+.v2.an .los{animation:v2pop .6s ease-out;box-shadow:0 0 36px rgba(13,110,138,.34)}
+@media (prefers-reduced-motion:reduce){.v2 *{animation:none!important;transition:none!important}}
+</style>
+
+<style>
 @keyframes rwbBl{0%{opacity:0}18%{opacity:.9}38%{opacity:.25}58%{opacity:.9}100%{opacity:0}}
 @keyframes rwbBox{0%,100%{box-shadow:0 0 0 0 rgba(255,214,0,0)}18%,58%{box-shadow:0 0 0 6px rgba(255,214,0,.85)}38%{box-shadow:0 0 0 4px rgba(255,214,0,.3)}}
 @keyframes rwbForm{0%,100%{fill-opacity:var(--grund,.22)}18%,58%{fill-opacity:.8}38%{fill-opacity:.35}}
@@ -1276,17 +1326,35 @@ document.body.dataset.tr = TR.m || 'cw';
       E.push({ t:'e', p:PH.length - 1, d:0 });
     }
     function anfang(){ return RECHNER[m].fresh(); }
+    /* Version 2: Funke läuft mit, Zahl fliegt an die Achse, Kamera fährt an den Punkt, große Frage oben */
+    var SV = q('.fwbild svg'), FW = q('.fwbild'), PI = q('.kpille'), NS = 'http://www.w3.org/2000/svg', pille = '', fl2 = [];
+    function neuS(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); SV.appendChild(e); fl2.push(e); return e; }
+    function raeume(){ fl2.forEach(function(e){ e.remove(); }); fl2 = []; }
+    function funke(pf, ms, kurve){ if (RUHIG) return; var L = pf.getTotalLength(), N = 40, B = [], c = neuS('circle', { r:9, 'class':'fk2' });
+      for (var i = 0; i <= N; i++) { var p = pf.getPointAtLength(L * i / N); B.push({ transform:'translate(' + p.x + 'px,' + p.y + 'px)' }); }
+      c.animate(B, { duration:ms, easing:kurve || 'ease-in-out', fill:'forwards' }).onfinish = function(){ c.remove(); }; }
+    function zeichne(){ if (RUHIG) return; var pf = q('.kv'), L = pf.getTotalLength(); pf.animate([{ strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:L }, { strokeDasharray:L + ' ' + (L + 20), strokeDashoffset:0 }], { duration:2200, easing:'linear' }); funke(pf, 2200, 'linear'); }
+    function bogen(k, von, nach, ms, f){ var R = W.getBoundingClientRect(), z = R.width / W.offsetWidth, a = von.getBoundingClientRect(), b = nach.getBoundingClientRect(); W.appendChild(k); fl2.push(k); k.style.left = k.style.top = '0';
+      var w = k.offsetWidth / 2, h = k.offsetHeight / 2, x1 = (a.left + a.width / 2 - R.left) / z - w, y1 = (a.top + a.height / 2 - R.top) / z - h, x2 = (b.left + b.width / 2 - R.left) / z - w, y2 = (b.top + b.height / 2 - R.top) / z - h, t = function(x, y, s){ return 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; };
+      k.animate([{ transform:t(x1, y1, .9) }, { transform:t((x1 + x2) / 2, (y1 + y2) / 2 - Math.min(70, Math.hypot(x2 - x1, y2 - y1) * .25), 1.35), offset:.5 }, { transform:t(x2, y2, f) }], { duration:ms, easing:'ease-in-out', fill:'forwards' }).onfinish = function(){ k.remove(); }; }
+    function buehne(e, zz){ var ph = PH[e.p], i = e.t === 'e' ? -1 : ph.linie != null ? ph.linie : ph.wert != null ? ph.wert : ph.zu != null ? ph.zu : -1, da = i >= 0 && begonnen, gut = da && !!zz[i], s = da ? i + (gut ? 'g' : 'f') : '';
+      if (s !== pille) { pille = s; PI.className = 'kpille'; if (da) { PI.innerHTML = '<span><i>f</i>(<span class="px">' + W4[i].n + '</span>)</span><span>' + (gut && W4[i].r ? '≈' : '=') + '</span><u>' + (gut ? ZR(W4[i]) : '?') + '</u>'; void PI.offsetWidth; PI.className = 'kpille da' + (gut ? ' gut' : ''); } }
+      var nah = begonnen && (e.t === 'd1' || e.t === 'd2'); if (nah) { var c = q('.fp' + e.i + ' .fk'); var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), H = FW.offsetHeight; FW.style.transformOrigin = (W4[e.i].n.charAt(0) === '−' ? cx : 0) + 'px ' + (H - (H - cy) * 1.28 > 45 ? H : cy) + 'px'; } FW.style.transform = nah ? 'scale(1.28)' : 'none';
+      q('.kgeraet').classList.toggle('leucht', e.t === 'z'); }
+    function bewege(e){ raeume(); var ph = PH[e.p]; if (RUHIG) return;
+      if (e.t === 'c' && ph.linie != null) setTimeout(function(){ if (!laeuft || E[n] !== e) return; var k = document.createElement('span'); k.className = 'xflug'; k.innerHTML = W4[ph.linie].n; bogen(k, q('.px'), q('.fx' + ph.linie), 850, .67); }, 250);
+      if (e.t === 'd1') funke(q('.fp' + e.i + ' .d1'), 1000); if (e.t === 'd2') { funke(q('.fp' + e.i + ' .d2'), 1100); var c = q('.fp' + e.i + ' .fk'); neuS('circle', { 'class':'ring', r:14, cx:c.getAttribute('cx'), cy:c.getAttribute('cy') }); } }
     function uhrzeit(){ if (AKTIV !== ich) return; var g = 0, v = 0; E.forEach(function(e, i){ g += e.d; if (i < n) v += e.d; }); v += t * E[n].d; var F = function(x){ x = Math.round(x * tempo / 1000); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }; var s = F(v) + ' / ' + F(g); if (FZ.textContent !== s) FZ.textContent = s; }
     /* Zustand bis Ereignis n (gedrueckt: ist die aktuelle Taste schon unten?) */
     function male(gedrueckt){
-      var R = RECHNER[m], S = anfang(), e = E[n], ph = PH[e.p], zz = {}, l1 = {}, l2 = {};
-      for (var i = 0; i <= n; i++) { var y = E[i], fertig = i < n || gedrueckt; if (y.t === 'k' && fertig) R.step(S, y.k); if (y.t === 'z' && fertig) zz[y.i] = 1; if (y.t === 'd1') l1[y.i] = 1; if (y.t === 'd2') l2[y.i] = 1; }
+      var R = RECHNER[m], S = anfang(), e = E[n], ph = PH[e.p], zz = {}, l1 = {}, l2 = {}, lx = {};
+      for (var i = 0; i <= n; i++) { var y = E[i], fertig = i < n || gedrueckt; if (y.t === 'k' && fertig) R.step(S, y.k); if (y.t === 'z' && fertig) zz[y.i] = 1; if (y.t === 'd1') l1[y.i] = 1; if (y.t === 'c' && PH[y.p].linie != null && begonnen) lx[PH[y.p].linie] = 1; if (y.t === 'd2') l2[y.i] = 1; }
       q('.scr').innerHTML = R.draw(S, []);
       W.querySelectorAll('.k.hit,.k.good').forEach(function(b){ b.classList.remove('hit', 'good'); });
       var taste = e.t === 'k' ? e.k : ''; if (taste) { var b = q('.kgeraet [data-k="' + (window.CSS && CSS.escape ? CSS.escape(taste) : taste) + '"]'); if (b) b.classList.add(gedrueckt ? 'good' : 'hit'); }
       var jetzt = e.t === 'e' ? -1 : ph.linie != null ? ph.linie : ph.wert != null ? ph.wert : ph.zu != null ? ph.zu : -1;
-      W4.forEach(function(p, i){ [['.fp', 'a1', l1], ['.fx', 'a1', l1], ['.fp', 'a2', l2], ['.fl', 'da', l2], ['.fl', 'voll', zz], ['.kw', 'offen', l1], ['.kw', 'da', zz]].forEach(function(z){ q(z[0] + i).classList.toggle(z[1], !!z[2][i]); });
-        q('.fp' + i).classList.toggle('jetzt', jetzt === i); q('.fl' + i).classList.toggle('jetzt', jetzt === i); });
+      W4.forEach(function(p, i){ [['.fp', 'a1', l1], ['.fx', 'a1', lx], ['.fp', 'a2', l2], ['.fl', 'da', l2], ['.fl', 'voll', zz], ['.kw', 'offen', l1], ['.kw', 'da', zz]].forEach(function(z){ q(z[0] + i).classList.toggle(z[1], !!z[2][i]); });
+        q('.fp' + i).classList.toggle('jetzt', jetzt === i); q('.fl' + i).classList.toggle('jetzt', jetzt === i); q('.kw' + i).classList.toggle('jetzt', jetzt === i); }); buehne(e, zz);
       W.classList.toggle('fertig', e.t === 'e'); W.classList.toggle('kstart', !begonnen);
       if (AKTIV === ich) {
         if (zustand.p !== e.p || !UT.firstChild) { UT.innerHTML = '<div class="kcap"><span class="ktext">' + ph.c.replace(/([.?!]) (?=[A-ZÄÖÜ])/g, ph.k ? '$1<i class="kluft"></i>' : '$1<br>') + '</span></div>' + (ph.k ? '<div class="kchips">' + ph.k.map(function(k){ return '<span class="ktaste t-' + (k === 'shift' ? 'shift' : m === 'x' && /^([0-9,+-]|exe)$/.test(k) ? 'weiss' : 'dunkel') + '">' + ((m === 'cw' ? CW : DX)[k] || k) + '</span>'; }).join('') + (ph.n ? '<span class="kneben">' + ph.n + '</span>' : '') + '</div>' : ''); zustand.p = e.p;
@@ -1296,21 +1364,20 @@ document.body.dataset.tr = TR.m || 'cw';
     }
     /* Wert fliegt vom Display in die Tabelle */
     function flieg(i){ var von = q('.scr .aus'), nach = q('.fl' + i + ' b'); if (RUHIG || !von) return; var R = W.getBoundingClientRect(), z = R.width / W.offsetWidth, r1 = von.getBoundingClientRect(), r2 = nach.getBoundingClientRect(), k = document.createElement('span');
-      k.className = 'kflug'; k.textContent = ZR(W4[i]); k.style.left = (r1.right - R.left) / z - 46 + 'px'; k.style.top = (r1.top - R.top) / z - 6 + 'px'; W.appendChild(k); void k.offsetWidth;
-      k.style.transitionDuration = 620 * tempo + 'ms'; k.style.transform = 'translate(' + ((r2.left + r2.width / 2 - R.left) / z - k.offsetWidth / 2 - parseFloat(k.style.left)) + 'px,' + ((r2.top + r2.height / 2 - R.top) / z - k.offsetHeight / 2 - parseFloat(k.style.top)) + 'px)'; setTimeout(function(){ k.remove(); }, 640 * tempo); }
+      k.className = 'kflug'; k.textContent = ZR(W4[i]); bogen(k, von, nach, 720 * tempo, .7); }
     function schwelle(e){ return e.t === 'k' ? .42 : e.t === 'z' ? .66 : 2; }
     function tick(jetzt){ if (!laeuft) return; var dt = Math.min(200, jetzt - letzte); letzte = jetzt; var e = E[n], v = t; t += dt / tempo / e.d; var w = schwelle(e);
       if (v < w && t >= w) male(true);
-      if (t >= 1) { n++; t = 0; if (E[n].t === 'e') laeuft = false; male(false); if (E[n].t === 'z') flieg(E[n].i); } else uhrzeit();
+      if (t >= 1) { n++; t = 0; if (E[n].t === 'e') laeuft = false; male(false); bewege(E[n]); if (E[n].t === 'z') flieg(E[n].i); } else uhrzeit();
       if (laeuft) uhr = requestAnimationFrame(tick); }
-    function los(){ if (E[n].t === 'e') { n = 0; t = 0; zustand = {}; } begonnen = laeuft = true; letzte = performance.now(); cancelAnimationFrame(uhr); male(t > schwelle(E[n])); uhr = requestAnimationFrame(tick); }
+    function los(){ if (E[n].t === 'e') { n = 0; t = 0; zustand = {}; } begonnen = laeuft = true; letzte = performance.now(); cancelAnimationFrame(uhr); male(t > schwelle(E[n])); if (t === 0) { bewege(E[n]); if (n === 0) zeichne(); } uhr = requestAnimationFrame(tick); }
     function halt(){ laeuft = false; cancelAnimationFrame(uhr); if (E.length) male(t > schwelle(E[n])); }
-    function neu(){ cancelAnimationFrame(uhr); laeuft = begonnen = false; baue(); n = 0; t = 0; zustand = {}; male(false); }
-    var ich = { um: function(){ laeuft ? halt() : los(); }, teil: function(p){ var w = laeuft || E[n].t === 'e'; n = PH[p].i; t = 0; zustand = {}; begonnen = true; w ? los() : male(false); } };
+    function neu(){ cancelAnimationFrame(uhr); laeuft = begonnen = false; raeume(); baue(); n = 0; t = 0; zustand = {}; male(false); }
+    var ich = { um: function(){ laeuft ? halt() : los(); }, teil: function(p){ var w = laeuft || E[n].t === 'e'; n = PH[p].i; t = 0; zustand = {}; begonnen = true; raeume(); w ? los() : male(false); } };
     q('.kgross').addEventListener('click', los); q('.kneu').addEventListener('click', function(){ neu(); los(); });
     W.querySelectorAll('.ktempo button').forEach(function(b){ b.addEventListener('click', function(){ tempo = +b.dataset.t; W.querySelectorAll('.ktempo button').forEach(function(c){ c.classList.toggle('an', c === b); c.setAttribute('aria-pressed', c === b); }); uhrzeit(); }); });
     neu(); var war = false;
-    RWBSCHRITT.push(function(S){ var da = S === sec; if (da && !war) { AKTIV = ich; UT.innerHTML = ''; neu(); } else if (!da && war) { halt(); if (AKTIV === ich) AKTIV = null; } war = da; });
+    RWBSCHRITT.push(function(S){ var da = S === sec; if (da && !war) { AKTIV = ich; UT.innerHTML = ''; neu(); } else if (!da && war) { halt(); raeume(); if (AKTIV === ich) AKTIV = null; } war = da; });
     W.KINO = { ende: function(){ n = E.length - 1; t = 0; laeuft = false; begonnen = true; male(false); }, springe: function(p, g){ n = PH[p].i + (g || 0); t = 0; laeuft = false; begonnen = true; male(true); }, stand: function(){ return [n, E.length, laeuft, PH.length, E.reduce(function(a, e){ return a + e.d; }, 0) * tempo]; } };
   };
   RWBSCHRITT.push(function(S){ document.body.classList.toggle('kino', S.hasAttribute('data-kino')); });
@@ -1327,13 +1394,14 @@ document.body.dataset.tr = TR.m || 'cw';
     </div>
     <div class="unten"><div class="tasten">Unten links auf <b>Abspielen</b> drücken.<br>Leertaste: Start und Pause<br>Pfeiltasten: vor und zurück</div></div>
   </div>
-  <div class="rechts"><svg viewBox="0 0 310 340" width="310" height="340" role="img" aria-label="Parabel mit gestrichelter Linie von der x-Achse zur y-Achse"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M20 250H285M90 320V20" stroke-width="2" opacity=".75"/><path d="M55 60Q150 520 245 60" stroke-width="6.5"/><path d="M225 250V141H108" stroke-width="4.5" stroke-dasharray="2 11"/></g><path d="M92 141l17 -9v18z" fill="#fff"/><path d="M294 250l-14 -6v12zM90 12l-6 14h12z" fill="#fff" opacity=".75"/><circle cx="225" cy="141" r="10" fill="#fff"/><text x="225" y="282" text-anchor="middle" font-family="Caladea,serif" font-size="28" font-style="italic" fill="#fff">x</text><text x="78" y="150" text-anchor="end" font-family="Caladea,serif" font-size="28" font-style="italic" fill="#fff">f(x)</text></svg></div>
+  <div class="rechts"><svg viewBox="0 0 310 340" width="310" height="340" role="img" aria-label="Parabel mit gestrichelter Linie von der x-Achse zur y-Achse"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M20 250H285M90 320V20" stroke-width="2" opacity=".75"/><path d="M55 60Q150 520 245 60" stroke-width="6.5"/><path d="M225 250V141H108" stroke-width="4.5" stroke-dasharray="2 11"/></g><path d="M92 141l17 -9v18z" fill="#fff"/><path d="M294 250l-14 -6v12zM90 12l-6 14h12z" fill="#fff" opacity=".75"/><circle cx="225" cy="141" r="10" fill="#fff"/><text x="225" y="282" text-anchor="middle" font-family="Caladea,serif" font-size="28" font-style="italic" fill="#fff">x</text><text x="58" y="150" text-anchor="end" font-family="Caladea,serif" font-size="28" font-style="italic" fill="#fff">f(x)</text></svg></div>
   <div class="ton">
     <p data-tts="Hallo! Heute bestimmst du Funktionswerte. Du setzt eine Zahl für x ein. Dein Taschenrechner rechnet den y-Wert aus. Dann geht's los!">Hallo! Heute bestimmst du Funktionswerte. Du setzt eine Zahl für <i>x</i> ein. Dein Taschenrechner rechnet den <i>y</i>-Wert aus. Dann geht’s los!</p>
   </div>
 </section>
 
-<section class="seite" data-tab="Taschenrechner">
+<section class="seite v2" data-tab="Taschenrechner">
+<div class="karo"></div>
   <div class="auge">Auswahl</div>
   <h2>Welchen Taschenrechner hast du?</h2>
   <div class="inhalt"><div class="trwahl" id="trwahl" data-hinweis="Wähle zuerst deinen Taschenrechner.">
@@ -1351,9 +1419,10 @@ document.body.dataset.tr = TR.m || 'cw';
   </div>
 </section>
 
-<section class="seite film" data-tab="Taschenrechner" data-teil="2" data-kino>
+<section class="seite film v2" data-tab="Taschenrechner" data-teil="2" data-kino>
+<div class="karo"></div>
   <div class="kinobild" id="kino1"><div class="kgeraet"></div>
-    <div class="krechts"><div class="kfkt"><span class="m"><i>f</i>(<i>x</i>) = 0,5<i>x</i>² − 2<i>x</i> − 1</span></div>
+    <div class="krechts"><div class="kkopf"><div class="kfkt fk1"><span class="m"><i>f</i>(<i>x</i>) = 0,5<i>x</i>² − 2<i>x</i> − 1</span></div><div class="kpille"></div></div>
       <div class="kunten"><div class="kbild"></div><div class="kseite"><div class="kreihe"></div><div class="kknoepfe"><button type="button" class="kklein kneu">Von vorn</button><div class="kwahl"><span>Tempo</span><div class="kschalter ktempo"><button type="button" data-t="1.5" class="an" aria-pressed="true">langsam</button><button type="button" data-t="1" aria-pressed="false">normal</button></div></div></div></div></div>
     </div>
     <button type="button" class="kgross"><svg><use href="#i-play"/></svg><span>Video starten</span></button></div>
@@ -1363,7 +1432,8 @@ document.body.dataset.tr = TR.m || 'cw';
   </div>
 </section>
 
-<section class="seite" data-tab="Jetzt du">
+<section class="seite v2" data-tab="Jetzt du">
+<div class="karo"></div>
 <style>
 .stapel.aufgaben{display:grid;flex:1;align-items:start;justify-items:stretch}
 .aufgaben h2{display:flex;justify-content:flex-start;gap:.25em;align-items:baseline} .aufgaben .von{margin-left:auto;font-size:17px;font-weight:700;letter-spacing:0;color:var(--grau1);background:var(--flaeche);border-radius:10px;padding:5px 14px}
@@ -1384,14 +1454,14 @@ document.body.dataset.tr = TR.m || 'cw';
     document.querySelectorAll('.aufgaben .aufgabe').forEach(function(Q){
       var fb = Q.querySelector('.rueck'), platz = Q.querySelector('.blasenplatz'), ins = Array.prototype.slice.call(Q.querySelectorAll('input.lu')), K = Array.prototype.slice.call(Q.querySelectorAll('[data-wahl]')), blase = null;
       function feld(b){ return Q.querySelector('input[data-feld="' + b.dataset.wahl + '"]'); }
-      function weg(){ if (blase) { blase.remove(); blase = null; } }
+      var RH = Q.querySelector('.rundh'); function weg(){ if (RH) RH.style.visibility = ''; if (blase) { blase.remove(); blase = null; } }
       function auf(e){ weg(); if (!e) return;
         blase = document.createElement('div'); blase.className = 'blase auf'; blase.setAttribute('role', 'status');
         blase.innerHTML = '<b><svg><use href="#i-birne"/></svg>Tipp</b>' + e.dataset.tipp.split('|').map(function(s){ return '<span>' + s + '</span>'; }).join('');
         platz.appendChild(blase);
         var anker = e.hidden ? e.closest('.zeile2') : e, h = 0, y = anker.offsetHeight / 2, n = anker; while (n && n !== Q) { y += n.offsetTop; n = n.offsetParent; }
         n = platz; while (n && n !== Q) { y -= n.offsetTop; n = n.offsetParent; }
-        h = blase.offsetHeight; var oben = Math.max(-6, Math.min(platz.offsetHeight - h + 6, y - h / 2)); blase.style.top = oben + 'px'; blase.style.setProperty('--pfeil', Math.max(22, Math.min(h - 22, y - oben)) + 'px'); }
+        h = blase.offsetHeight; var oben = Math.max(-6, Math.min(platz.offsetHeight - h + 6, y - h / 2)); if (RH) { var pr = platz.getBoundingClientRect(), ho = (RH.getBoundingClientRect().top - pr.top) * platz.offsetHeight / pr.height; if (y < ho) oben = Math.max(-6, Math.min(oben, ho - h - 8)); else RH.style.visibility = 'hidden'; } blase.style.top = oben + 'px'; blase.style.setProperty('--pfeil', Math.max(22, Math.min(h - 22, y - oben)) + 'px'); }
       function male(){ K.forEach(function(b){ var f = feld(b), an = f.value === b.dataset.wert; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an);
         b.classList.toggle('gut', an && f.classList.contains('gut')); b.classList.toggle('falsch', an && f.classList.contains('falsch')); }); }
       function sieh(e){ if (e.value.trim() === '') return; var g = gut(e); e.classList.toggle('gut', g); e.classList.toggle('falsch', !g); male();
@@ -1417,8 +1487,8 @@ document.body.dataset.tr = TR.m || 'cw';
   <div class="auge">Übung</div>
   <h2>Jetzt du! Nimm deinen Taschenrechner</h2>
   <div class="aufgaben"><div class="aufgabe" id="wa1" data-leer="Fülle zuerst alle Kästen aus." style="margin-top:8px"><div class="mitblase">
-      <div class="fo" style="--fs-formel:33px;color:var(--rwb)"><i>f</i>(<i>x</i>) = −0,5<i>x</i>² + 1,5<i>x</i> + 1</div>
-      <p class="satz" style="font-size:23px;margin:10px 0 2px">Berechne die Funktionswerte.</p>
+      <div class="fo fk1" style="--fs-formel:33px;color:var(--rwb)"><i>f</i>(<i>x</i>) = −0,5<i>x</i>² + 1,5<i>x</i> + 1</div>
+      <p class="satz" style="font-size:21.5px;margin:8px 0 0">Berechne die Funktionswerte.</p>
       <div class="fzeilen"><span class="m"><i>f</i>(2) =</span><input class="lu" data-a="2" data-tipp="Stimmt deine Funktion?|Am Anfang steht ein Minus." aria-label="f von 2"><span class="m"><i>f</i>(−1,2) =</span><input class="lu" data-a="-1.52" data-tipp="Hast du −1,2 eingesetzt?|Nimm das Ergebnis als Dezimalzahl." aria-label="f von minus 1,2"><span class="m"><i>f</i>(<span class="fr"><span class="nu">1</span><span class="de">3</span></span>) ≈</span><input class="lu" data-a="1.44" data-tipp="Nimm die Bruch-Taste.|Runde auf zwei Stellen." aria-label="f von ein Drittel"><span class="m"><i>f</i>(−<span class="fr"><span class="nu">5</span><span class="de">3</span></span>) ≈</span><input class="lu" data-a="-2.89" data-tipp="Vergiss das Minus nicht.|Runde auf zwei Stellen." aria-label="f von minus fünf Drittel"><div class="rundh"><span>Schreibe das Ergebnis als Dezimalzahl.</span><span>Runde auf zwei Stellen nach dem Komma.</span></div></div>
       <div class="reihe" style="margin-top:16px"><button class="knopf" type="button" data-pruefen>Prüfen</button><div class="rueck"></div></div>
     <div class="blasenplatz"></div></div></div></div>
@@ -1431,7 +1501,8 @@ document.body.dataset.tr = TR.m || 'cw';
   </div>
 </section>
 
-<section class="seite" data-tab="Jetzt du" data-teil="2">
+<section class="seite v2" data-tab="Jetzt du" data-teil="2">
+<div class="karo"></div>
   <div class="inhalt mitte-v"><div class="los">
     <svg class="blatt"><use href="#i-blatt"/></svg>
     <div><h2>Super gemacht!</h2><p>Nimm jetzt dein <b>Arbeitsblatt</b>.<br>Beginne mit <b>Aufgabe 1</b>.</p></div>
